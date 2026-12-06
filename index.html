@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=20261205-ml3">
+  <link rel="stylesheet" href="style.css?v=20261205-ml4">
 </head>
 <body>
   <header class="topbar">
@@ -75,14 +75,14 @@
           <span class="radius-tag" id="radius-tag">500 m primary</span>
         </div>
         <p class="explain">
-          Compares each cemetery's circular catchment mean (<strong>IMCV</strong>) against Bornholm's
+          Compares each cemetery's circular buffer mean (<strong>IMCV</strong>) against Bornholm's
           <strong>≤1 km coastal baseline (TMCV)</strong>, with modern harbor footprints excluded.
         </p>
 
         <div class="controls-grid">
           <div class="control-block">
-            <span class="control-label">Catchment radius (IMCV)</span>
-            <div class="segment" id="radius" role="group" aria-label="Catchment radius">
+            <span class="control-label">Buffer radius (IMCV)</span>
+            <div class="segment" id="radius" role="group" aria-label="Buffer radius">
               <button type="button" data-m="500" class="on">500 m</button>
               <button type="button" data-m="1000">1 km</button>
               <button type="button" data-m="2000">2 km</button>
@@ -142,6 +142,6 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="app.js?v=20261205-ml3"></script>
+  <script src="app.js?v=20261205-ml4"></script>
 </body>
 </html>

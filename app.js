@@ -182,7 +182,7 @@ function renderSpotlight(entry) {
     const cls = rm.mean_difference >= 0 ? "up" : "down";
     const active = r === radiusM ? "active" : "";
     return `
-      <div class="radius-chip ${active}" data-r="${r}" title="Switch catchment to ${radiusLabel(r)}">
+      <div class="radius-chip ${active}" data-r="${r}" title="Switch buffer radius to ${radiusLabel(r)}">
         <div class="rc-label">${radiusLabel(r)}</div>
         <div class="rc-val ${cls}">${fmtDelta(rm.mean_difference)}</div>
       </div>`;
@@ -245,7 +245,7 @@ function draw() {
 
   const maxAbsDelta = Math.max(1.0, ...ranked.map((s) => Math.abs(siteStats(s).mean_difference)));
 
-  // Update MapLibre markers + active catchment ring
+  // Update MapLibre markers + active buffer ring
   if (mapReady) {
     siteMarkers.forEach((mk) => mk.remove());
     siteMarkers = [];
