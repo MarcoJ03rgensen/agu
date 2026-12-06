@@ -362,7 +362,8 @@ opacityEl.oninput = () => {
   }
 };
 
-map.on("load", () => {
+function initMapLayers() {
+  if (mapReady) return;
   mapReady = true;
   map.fitBounds(FIT_BOUNDS, { padding: 24, duration: 0 });
 
@@ -393,7 +394,11 @@ map.on("load", () => {
     syncShipPills();
     draw();
   }
-});
+}
+
+map.on("style.load", initMapLayers);
+map.on("load", initMapLayers);
+if (map.isStyleLoaded()) initMapLayers();
 
 window.addEventListener("resize", () => map.resize());
 
