@@ -43,82 +43,97 @@ let shipMarkers = [];
 
 const emptyFC = { type: "FeatureCollection", features: [] };
 
-const map = new maplibregl.Map({
-  container: "map",
-  style: {
-    version: 8,
-    sources: {
-      sat: {
-        type: "raster",
-        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
-        tileSize: 256,
-        attribution: "© Esri World Imagery",
+let map = null;
+let hoverPopup = null;
+
+try {
+  map = new maplibregl.Map({
+    container: "map",
+    style: {
+      version: 8,
+      sources: {
+        sat: {
+          type: "raster",
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+          tileSize: 256,
+          attribution: "© Esri World Imagery",
+        },
+        topo: {
+          type: "raster",
+          tiles: ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png"],
+          tileSize: 256,
+          attribution: "© OpenStreetMap · © OpenTopoMap",
+        },
+        osm: {
+          type: "raster",
+          tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+          tileSize: 256,
+          attribution: "© OpenStreetMap",
+        },
+        flow: {
+          type: "image",
+          url: "./assets/annual_flow.png",
+          coordinates: FLOW_COORDS,
+        },
+        ring: { type: "geojson", data: emptyFC },
       },
-      topo: {
-        type: "raster",
-        tiles: ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png"],
-        tileSize: 256,
-        attribution: "© OpenStreetMap · © OpenTopoMap",
-      },
-      osm: {
-        type: "raster",
-        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-        tileSize: 256,
-        attribution: "© OpenStreetMap",
-      },
-      flow: {
-        type: "image",
-        url: "assets/annual_flow.png",
-        coordinates: FLOW_COORDS,
-      },
-      ring: { type: "geojson", data: emptyFC },
+      layers: [
+        { id: "bm-sat", type: "raster", source: "sat", layout: { visibility: "visible" } },
+        { id: "bm-topo", type: "raster", source: "topo", layout: { visibility: "none" } },
+        { id: "bm-osm", type: "raster", source: "osm", layout: { visibility: "none" } },
+        {
+          id: "flow-layer",
+          type: "raster",
+          source: "flow",
+          paint: {
+            "raster-opacity": Number(opacityEl.value) / 100,
+            "raster-fade-duration": 0,
+          },
+        },
+        {
+          id: "ring-fill",
+          type: "fill",
+          source: "ring",
+          paint: { "fill-color": "#f0b33c", "fill-opacity": 0.20 },
+        },
+        {
+          id: "ring-line",
+          type: "line",
+          source: "ring",
+          paint: {
+            "line-color": "#f0b33c",
+            "line-width": 2.4,
+            "line-dasharray": [3, 2],
+          },
+        },
+      ],
     },
-    layers: [
-      { id: "bm-sat", type: "raster", source: "sat", layout: { visibility: "visible" } },
-      { id: "bm-topo", type: "raster", source: "topo", layout: { visibility: "none" } },
-      { id: "bm-osm", type: "raster", source: "osm", layout: { visibility: "none" } },
-      {
-        id: "flow-layer",
-        type: "raster",
-        source: "flow",
-        paint: {
-          "raster-opacity": Number(opacityEl.value) / 100,
-          "raster-fade-duration": 0,
-        },
-      },
-      {
-        id: "ring-fill",
-        type: "fill",
-        source: "ring",
-        paint: { "fill-color": "#f0b33c", "fill-opacity": 0.20 },
-      },
-      {
-        id: "ring-line",
-        type: "line",
-        source: "ring",
-        paint: {
-          "line-color": "#f0b33c",
-          "line-width": 2.4,
-          "line-dasharray": [3, 2],
-        },
-      },
-    ],
-  },
-  bounds: FIT_BOUNDS,
-  fitBoundsOptions: { padding: 28 },
-  dragRotate: false,
-  pitchWithRotate: false,
-  attributionControl: false,
-});
+    bounds: FIT_BOUNDS,
+    fitBoundsOptions: { padding: 24 },
+    dragRotate: false,
+    pitchWithRotate: false,
+    touchPitch: false,
+    attributionControl: false,
+  });
 
-map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+  map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
 
-const hoverPopup = new maplibregl.Popup({
-  closeButton: false,
-  closeOnClick: false,
-  offset: 12,
-});
+  hoverPopup = new maplibregl.Popup({
+    closeButton: false,
+    closeOnClick: false,
+    offset: 12,
+  });
+
+  map.on("style.load", initMapLayers);
+  map.on("load", initMapLayers);
+  map.once("render", initMapLayers);
+  map.on("error", (e) => console.warn("MapLibre error:", e?.error || e));
+} catch (err) {
+  console.error("MapLibre init failed:", err);
+  document.getElementById("map").innerHTML =
+    '<div style="padding:24px;color:#b9d9e6;font-size:13px;">Interactive WebGL map could not initialize on this device. All cemetery data remains available below.</div>';
+}
 
 function radiusLabel(m = radiusM) {
   return m < 1000 ? `${m} m` : `${m / 1000} km`;
@@ -361,31 +376,33 @@ opacityEl.oninput = () => {
 };
 
 function initMapLayers() {
-  if (mapReady) return;
+  if (mapReady || !map) return;
   mapReady = true;
-  map.fitBounds(FIT_BOUNDS, { padding: 24, duration: 0 });
+  map.resize();
+  map.fitBounds(FIT_BOUNDS, { padding: 20, duration: 0 });
   if (dataReady) {
     syncShipPills();
     draw();
   }
 }
 
-map.on("style.load", initMapLayers);
-map.on("load", initMapLayers);
-if (map.isStyleLoaded()) initMapLayers();
-
-window.addEventListener("resize", () => map.resize());
+window.addEventListener("resize", () => { if (map) map.resize(); });
 
 Promise.all([
-  fetch("data/slusegaard_adriatic_multiradius_landing_speed_16.json").then((r) => r.json()),
-  fetch("data/coastal_sites_landing_speed_16.json").then((r) => r.json()),
+  fetch("./data/slusegaard_adriatic_multiradius_landing_speed_16.json").then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status} loading Slusegård data`);
+    return r.json();
+  }),
+  fetch("./data/coastal_sites_landing_speed_16.json").then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status} loading sites data`);
+    return r.json();
+  }),
 ]).then(([sluse, pack]) => {
   sites = [{ ...SLUSE, variants: sluse.variants }, ...pack.sites];
   dataReady = true;
   if (mapReady) syncShipPills();
   draw();
 }).catch((err) => {
-  document.getElementById("table-sub").textContent =
-    "Could not load nearshore data. Serve this folder over HTTP.";
+  document.getElementById("table-sub").textContent = `Load error: ${err.message}`;
   console.error(err);
 });
