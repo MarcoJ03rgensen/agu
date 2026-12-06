@@ -971,10 +971,12 @@ tbody tr.baseline-row td {
     border-left: 0;
     border-top: 1px solid var(--line);
     gap: 10px;
+    min-width: 0;
   }
   .card {
     padding: 13px 13px;
     border-radius: 14px;
+    min-width: 0;
   }
   .formula { font-size: 21px; }
   .control-block {
@@ -988,10 +990,17 @@ tbody tr.baseline-row td {
     width: 100%;
   }
   .segment button {
-    padding: 9px 8px;
+    padding: 10px 8px;
     font-size: 13px;
+    touch-action: manipulation;
   }
-  .radius-chip { padding: 9px 6px; }
+  .radius-chip {
+    padding: 10px 6px;
+    touch-action: manipulation;
+  }
+  .spot-head {
+    flex-wrap: wrap;
+  }
   .table-head {
     flex-direction: column;
     align-items: stretch;
@@ -1003,11 +1012,23 @@ tbody tr.baseline-row td {
     width: 100%;
   }
   .filter-pills button {
-    padding: 7px 6px;
+    padding: 8px 6px;
     font-size: 12px;
+    touch-action: manipulation;
   }
   table { font-size: 12.5px; }
   td { padding: 10px 4px; }
   th.bar-col { width: 60px; }
   .div-bar { width: 54px; }
+}
+
+@media (max-width: 520px) {
+  .opacity-wrap { display: none; }
+  .map-toolbar {
+    justify-content: center;
+    padding: 5px 8px;
+  }
+  .topbar h1 { font-size: 16px; }
+  .linkedin-btn { padding: 6px 12px; font-size: 12.5px; }
+  .legend-items { font-size: 10px; }
 }
