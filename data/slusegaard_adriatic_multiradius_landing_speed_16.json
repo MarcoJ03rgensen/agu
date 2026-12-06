@@ -1,0 +1,5720 @@
+{
+  "method": "McLean & Rubio-Campillo (2022); TMCV = coastal sea belt only",
+  "site": "Slusegaard Boat Graves",
+  "profile_id": "landing_speed_16",
+  "profile_label": "Gustas nearshore",
+  "profile_note": "Shore preference on all coasts; capes (incl. Hammeren) stay active",
+  "overlay_dir": "overlays/ddm_geus_landing_speed_16",
+  "distance_basis": "EPSG:25833 EDT at 50 m, true metres from land",
+  "harbor_mask": {
+    "source": "Manually traced harbor footprints (harborrem.geojson)",
+    "geojson": "data/modern_harbors.geojson",
+    "cells": 1305,
+    "description": "Manual harbor polygons dropped from IMCV and TMCV means"
+  },
+  "imcv_radii_m": [
+    500,
+    1000,
+    2000
+  ],
+  "tmcv_bands_m": [
+    500,
+    1000,
+    2000
+  ],
+  "default_imcv_m": 500,
+  "default_tmcv_m": 1000,
+  "default_variant": "all_sea",
+  "variants": {
+    "all_sea": {
+      "by_imcv_m": {
+        "500": {
+          "500": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 2.4916594543647137,
+              "mean_difference": -0.24657772291948596,
+              "total_difference": -2.9589326750338314,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -32.07062358000349,
+              "p": 3.2240967706084066e-12,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 2.609767688962339,
+                  "difference": -0.19196742214939944
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 2.515475618936687,
+                  "difference": -0.24656036917459057
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 2.4560908013145712,
+                  "difference": -0.2597354009373345
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 2.451712084986381,
+                  "difference": -0.2695023703386661
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 2.4472700071935516,
+                  "difference": -0.26771162965420636
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 2.4500478711062215,
+                  "difference": -0.2604553364247879
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 2.4594829155669924,
+                  "difference": -0.26005082807885094
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 2.4539803221617236,
+                  "difference": -0.2646385973602796
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 2.4493123265146375,
+                  "difference": -0.2622848451023625
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 2.5005513145105858,
+                  "difference": -0.2368776886154782
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 2.514623285754581,
+                  "difference": -0.24382278220341025
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 2.5915992153682925,
+                  "difference": -0.19532540499446505
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 2.5722808410891065,
+                "mean_difference": -0.21128439877281835
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 2.451690964498168,
+                "mean_difference": -0.26564980031006896
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 2.454503702944979,
+                "mean_difference": -0.26171492062130614
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 2.488162308926601,
+                "mean_difference": -0.2476617719737503
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.2467261004704282,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.9675308393597822,
+              "p": 0.3382312999405168,
+              "ew_mean_difference": 1.496748073717333,
+              "ew_positive": 24,
+              "ew_t": 116.54736913637169,
+              "ew_p": 2.180512459096091e-33,
+              "ns_mean_difference": -1.99020027465819,
+              "ns_positive": 0,
+              "ns_t": -55.631079264774364,
+              "ns_p": 4.9937161223207023e-26
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 2.089613416528318,
+              "mean_difference": 0.1554683149169095,
+              "total_difference": 1.8656197790029139,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 14.715654899640684,
+              "p": 1.3937819101280016e-08,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 2.1868968011596897,
+                  "difference": 0.23090346565324982
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 2.109282015354356,
+                  "difference": 0.1596332344077407
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 2.0602181213430097,
+                  "difference": 0.136137279034227
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 2.0566483387123826,
+                  "difference": 0.12556137593533245
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 2.0530909353118156,
+                  "difference": 0.1264674422275296
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 2.0554054076358925,
+                  "difference": 0.13418712704554103
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 2.062775964702492,
+                  "difference": 0.13665612278564954
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 2.0584512362271186,
+                  "difference": 0.1308904885743254
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 2.0547413485967247,
+                  "difference": 0.13228613281555024
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 2.0970741979830887,
+                  "difference": 0.16659942791201887
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 2.1093096732804173,
+                  "difference": 0.16149083027075362
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 2.171466958032832,
+                  "difference": 0.22480685234099562
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 2.155881924848959,
+                "mean_difference": 0.2051145174673287
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 2.056652465122403,
+                "mean_difference": 0.12938869906569636
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 2.058877536188501,
+                "mean_difference": 0.133911246135172
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 2.0870417399534102,
+                "mean_difference": 0.1534587969994409
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.15540746468906885,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 0.6159387869701044,
+              "p": 0.5409065553314735,
+              "ew_mean_difference": 1.8805074945466664,
+              "ew_positive": 24,
+              "ew_t": 127.44796449041745,
+              "ew_p": 2.7976024786757976e-34,
+              "ns_mean_difference": -1.5696925651685285,
+              "ns_positive": 0,
+              "ns_t": -45.71230619417302,
+              "ns_p": 4.395205569827089e-24
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 1.7900989332956605,
+              "mean_difference": 0.4549827981495673,
+              "total_difference": 5.459793577794808,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 34.006965311115934,
+              "p": 1.7018683487414717e-12,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 1.8668181640584396,
+                  "difference": 0.5509821027544999
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 1.8063611693033295,
+                  "difference": 0.4625540804587671
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 1.7665210569924312,
+                  "difference": 0.42983434338480553
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 1.7637245122500391,
+                  "difference": 0.41848520239767595
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 1.7610390842144699,
+                  "difference": 0.41851929332487536
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 1.7629023041836849,
+                  "difference": 0.4266902304977487
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 1.7682649716385943,
+                  "difference": 0.43116711584954714
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 1.7650323000223063,
+                  "difference": 0.4243094247791377
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 1.762327874021871,
+                  "difference": 0.4246996073904039
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 1.796624585895376,
+                  "difference": 0.4670490399997316
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 1.807582955920442,
+                  "difference": 0.463217547630729
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 1.853988221046941,
+                  "difference": 0.5422855893268865
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 1.8423891848029033,
+                "mean_difference": 0.5186072575133845
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 1.7637615511523135,
+                "mean_difference": 0.4222796130357856
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 1.765399858614862,
+                "mean_difference": 0.42738892370881115
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 1.7888451386125628,
+                "mean_difference": 0.45165539834028817
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.45495756317092756,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 1.7984748408914604,
+              "p": 0.07852563957831767,
+              "ew_mean_difference": 2.18452514112547,
+              "ew_positive": 24,
+              "ew_t": 128.44444150538098,
+              "ew_p": 2.3393507067122747e-34,
+              "ns_mean_difference": -1.2746100147836148,
+              "ns_positive": 0,
+              "ns_t": -37.991226550311396,
+              "ns_p": 2.9356735222755494e-22
+            }
+          }
+        },
+        "1000": {
+          "500": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 2.040058590567761,
+              "mean_tmcv": 2.4916594543647137,
+              "mean_difference": -0.4516008637969527,
+              "total_difference": -5.4192103655634325,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -83.01419574487443,
+              "p": 9.657260640490844e-17,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.196546876189823,
+                  "tmcv": 2.609767688962339,
+                  "difference": -0.4132208127725159
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.061523124831059,
+                  "tmcv": 2.515475618936687,
+                  "difference": -0.4539524941056281
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9959138273862498,
+                  "tmcv": 2.4560908013145712,
+                  "difference": -0.46017697392832146
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.9833142623098652,
+                  "tmcv": 2.451712084986381,
+                  "difference": -0.468397822676516
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.98077306713552,
+                  "tmcv": 2.4472700071935516,
+                  "difference": -0.46649694005803166
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.9897729821504415,
+                  "tmcv": 2.4500478711062215,
+                  "difference": -0.46027488895577995
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.9987698141244283,
+                  "tmcv": 2.4594829155669924,
+                  "difference": -0.46071310144256405
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.9896498490527872,
+                  "tmcv": 2.4539803221617236,
+                  "difference": -0.4643304731089364
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9874740308339827,
+                  "tmcv": 2.4493123265146375,
+                  "difference": -0.4618382956806548
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.056824008154716,
+                  "tmcv": 2.5005513145105858,
+                  "difference": -0.44372730635586954
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0632223478030545,
+                  "tmcv": 2.514623285754581,
+                  "difference": -0.4514009379515267
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1769188968412045,
+                  "tmcv": 2.5915992153682925,
+                  "difference": -0.414680318527088
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.144996299287362,
+                "mean_tmcv": 2.5722808410891065,
+                "mean_difference": -0.42728454180174397
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.9866670522772116,
+                "mean_tmcv": 2.451690964498168,
+                "mean_difference": -0.46502391222095635
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9927308817758858,
+                "mean_tmcv": 2.454503702944979,
+                "mean_difference": -0.46177282116909346
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0358401289305843,
+                "mean_tmcv": 2.488162308926601,
+                "mean_difference": -0.45232217999601704
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.4517492413478949,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -1.9317872142698647,
+              "p": 0.05942722066410954,
+              "ew_mean_difference": 1.1471428821733254,
+              "ew_positive": 24,
+              "ew_t": 105.54180915172529,
+              "ew_p": 2.1260481897599057e-32,
+              "ns_mean_difference": -2.050641364869115,
+              "ns_positive": 0,
+              "ns_t": -62.37849828658819,
+              "ns_p": 3.648938386523805e-27
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.040058590567761,
+              "mean_tmcv": 2.089613416528318,
+              "mean_difference": -0.04955482596055727,
+              "total_difference": -0.5946579115266872,
+              "positive_scenarios": 2,
+              "n": 12,
+              "t": -5.973102827945683,
+              "p": 9.278130338264304e-05,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.196546876189823,
+                  "tmcv": 2.1868968011596897,
+                  "difference": 0.009650075030133376
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.061523124831059,
+                  "tmcv": 2.109282015354356,
+                  "difference": -0.04775889052329685
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9959138273862498,
+                  "tmcv": 2.0602181213430097,
+                  "difference": -0.06430429395675996
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.9833142623098652,
+                  "tmcv": 2.0566483387123826,
+                  "difference": -0.07333407640251743
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.98077306713552,
+                  "tmcv": 2.0530909353118156,
+                  "difference": -0.07231786817629571
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.9897729821504415,
+                  "tmcv": 2.0554054076358925,
+                  "difference": -0.06563242548545101
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.9987698141244283,
+                  "tmcv": 2.062775964702492,
+                  "difference": -0.06400615057806358
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.9896498490527872,
+                  "tmcv": 2.0584512362271186,
+                  "difference": -0.06880138717433137
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9874740308339827,
+                  "tmcv": 2.0547413485967247,
+                  "difference": -0.06726731776274208
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.056824008154716,
+                  "tmcv": 2.0970741979830887,
+                  "difference": -0.040250189828372473
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0632223478030545,
+                  "tmcv": 2.1093096732804173,
+                  "difference": -0.04608732547736283
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1769188968412045,
+                  "tmcv": 2.171466958032832,
+                  "difference": 0.005451938808372692
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.144996299287362,
+                "mean_tmcv": 2.155881924848959,
+                "mean_difference": -0.010885625561596926
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.9866670522772116,
+                "mean_tmcv": 2.056652465122403,
+                "mean_difference": -0.06998541284519104
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9927308817758858,
+                "mean_tmcv": 2.058877536188501,
+                "mean_difference": -0.06614665441261532
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0358401289305843,
+                "mean_tmcv": 2.0870417399534102,
+                "mean_difference": -0.0512016110228258
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.04961567618839746,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.21464949061212274,
+              "p": 0.8309692385305765,
+              "ew_mean_difference": 1.530902303002659,
+              "ew_positive": 24,
+              "ew_t": 122.03120810919836,
+              "ew_p": 7.5857172750762844e-34,
+              "ns_mean_difference": -1.6301336553794539,
+              "ns_positive": 0,
+              "ns_t": -51.95263577905444,
+              "ns_p": 2.3799525302236437e-25
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.040058590567761,
+              "mean_tmcv": 1.7900989332956605,
+              "mean_difference": 0.2499596572721006,
+              "total_difference": 2.9995158872652072,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 22.507286885919925,
+              "p": 1.500105153909669e-10,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.196546876189823,
+                  "tmcv": 1.8668181640584396,
+                  "difference": 0.32972871213138344
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.061523124831059,
+                  "tmcv": 1.8063611693033295,
+                  "difference": 0.2551619555277296
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9959138273862498,
+                  "tmcv": 1.7665210569924312,
+                  "difference": 0.22939277039381856
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.9833142623098652,
+                  "tmcv": 1.7637245122500391,
+                  "difference": 0.21958975005982606
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.98077306713552,
+                  "tmcv": 1.7610390842144699,
+                  "difference": 0.21973398292105006
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.9897729821504415,
+                  "tmcv": 1.7629023041836849,
+                  "difference": 0.22687067796675664
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.9987698141244283,
+                  "tmcv": 1.7682649716385943,
+                  "difference": 0.23050484248583403
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.9896498490527872,
+                  "tmcv": 1.7650323000223063,
+                  "difference": 0.22461754903048092
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9874740308339827,
+                  "tmcv": 1.762327874021871,
+                  "difference": 0.2251461568121116
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.056824008154716,
+                  "tmcv": 1.796624585895376,
+                  "difference": 0.26019942225934023
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0632223478030545,
+                  "tmcv": 1.807582955920442,
+                  "difference": 0.25563939188261253
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1769188968412045,
+                  "tmcv": 1.853988221046941,
+                  "difference": 0.3229306757942636
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.144996299287362,
+                "mean_tmcv": 1.8423891848029033,
+                "mean_difference": 0.3026071144844589
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.9866670522772116,
+                "mean_tmcv": 1.7637615511523135,
+                "mean_difference": 0.22290550112489824
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9927308817758858,
+                "mean_tmcv": 1.765399858614862,
+                "mean_difference": 0.22733102316102385
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0358401289305843,
+                "mean_tmcv": 1.7888451386125628,
+                "mean_difference": 0.24699499031802144
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.24993442229346105,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 1.0782302148797034,
+              "p": 0.2864338845108019,
+              "ew_mean_difference": 1.8349199495814628,
+              "ew_positive": 24,
+              "ew_t": 124.98745304462513,
+              "ew_p": 4.3776962212726194e-34,
+              "ns_mean_difference": -1.3350511049945404,
+              "ns_positive": 0,
+              "ns_t": -43.71900878433205,
+              "ns_p": 1.2118758303703104e-23
+            }
+          }
+        },
+        "2000": {
+          "500": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6539371548203123,
+              "mean_tmcv": 2.4916594543647137,
+              "mean_difference": -0.8377222995444012,
+              "total_difference": -10.052667594532815,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -586.7091691037812,
+              "p": 4.4291922888487646e-26,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7793143062912704,
+                  "tmcv": 2.609767688962339,
+                  "difference": -0.8304533826710685
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.6711983520691744,
+                  "tmcv": 2.515475618936687,
+                  "difference": -0.8442772668675127
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6184599432635616,
+                  "tmcv": 2.4560908013145712,
+                  "difference": -0.8376308580510097
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6084812499534447,
+                  "tmcv": 2.451712084986381,
+                  "difference": -0.8432308350329365
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.606492422645139,
+                  "tmcv": 2.4472700071935516,
+                  "difference": -0.8407775845484127
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.613678136322897,
+                  "tmcv": 2.4500478711062215,
+                  "difference": -0.8363697347833245
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.6203470729032325,
+                  "tmcv": 2.4594829155669924,
+                  "difference": -0.8391358426637598
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6136042736863938,
+                  "tmcv": 2.4539803221617236,
+                  "difference": -0.8403760484753298
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6118744079178322,
+                  "tmcv": 2.4493123265146375,
+                  "difference": -0.8374379185968053
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.667312346253408,
+                  "tmcv": 2.5005513145105858,
+                  "difference": -0.8332389682571777
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.6731852182021205,
+                  "tmcv": 2.514623285754581,
+                  "difference": -0.8414380675524606
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.763298128335275,
+                  "tmcv": 2.5915992153682925,
+                  "difference": -0.8283010870330174
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7379369288985733,
+                "mean_tmcv": 2.5722808410891065,
+                "mean_difference": -0.8343439121905328
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.6111445386207148,
+                "mean_tmcv": 2.451690964498168,
+                "mean_difference": -0.840546425877453
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.6158764943041746,
+                "mean_tmcv": 2.454503702944979,
+                "mean_difference": -0.8386272086408048
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6507906574577869,
+                "mean_tmcv": 2.488162308926601,
+                "mean_difference": -0.8373716514688145
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.8378706770953436,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -4.39488706410836,
+              "p": 6.286372247500948e-05,
+              "ew_mean_difference": 0.4653085554384795,
+              "ew_positive": 24,
+              "ew_t": 58.489912487384075,
+              "ew_p": 1.5894174633982508e-26,
+              "ns_mean_difference": -2.141049909629167,
+              "ns_positive": 0,
+              "ns_t": -75.4289426385352,
+              "ns_p": 4.715300281285558e-29
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6539371548203123,
+              "mean_tmcv": 2.089613416528318,
+              "mean_difference": -0.4356762617080059,
+              "total_difference": -5.228115140496071,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -108.78467067104098,
+              "p": 4.951689189462754e-18,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7793143062912704,
+                  "tmcv": 2.1868968011596897,
+                  "difference": -0.40758249486841924
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.6711983520691744,
+                  "tmcv": 2.109282015354356,
+                  "difference": -0.43808366328518145
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6184599432635616,
+                  "tmcv": 2.0602181213430097,
+                  "difference": -0.44175817807944817
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6084812499534447,
+                  "tmcv": 2.0566483387123826,
+                  "difference": -0.44816708875893796
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.606492422645139,
+                  "tmcv": 2.0530909353118156,
+                  "difference": -0.4465985126666767
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.613678136322897,
+                  "tmcv": 2.0554054076358925,
+                  "difference": -0.4417272713129956
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.6203470729032325,
+                  "tmcv": 2.062775964702492,
+                  "difference": -0.44242889179925937
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6136042736863938,
+                  "tmcv": 2.0584512362271186,
+                  "difference": -0.44484696254072476
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6118744079178322,
+                  "tmcv": 2.0547413485967247,
+                  "difference": -0.44286694067889254
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.667312346253408,
+                  "tmcv": 2.0970741979830887,
+                  "difference": -0.4297618517296806
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.6731852182021205,
+                  "tmcv": 2.1093096732804173,
+                  "difference": -0.4361244550782968
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.763298128335275,
+                  "tmcv": 2.171466958032832,
+                  "difference": -0.40816882969755675
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7379369288985733,
+                "mean_tmcv": 2.155881924848959,
+                "mean_difference": -0.4179449959503858
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.6111445386207148,
+                "mean_tmcv": 2.056652465122403,
+                "mean_difference": -0.44550792650168763
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.6158764943041746,
+                "mean_tmcv": 2.058877536188501,
+                "mean_difference": -0.4430010418843266
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6507906574577869,
+                "mean_tmcv": 2.0870417399534102,
+                "mean_difference": -0.43625108249562333
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.43573711193584636,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -2.318697754139407,
+              "p": 0.024810147122895133,
+              "ew_mean_difference": 0.849067976267813,
+              "ew_positive": 24,
+              "ew_t": 98.97997983712382,
+              "ew_p": 9.276730427044074e-32,
+              "ns_mean_difference": -1.7205422001395057,
+              "ns_positive": 0,
+              "ns_t": -64.27314285318015,
+              "ns_p": 1.8404630429432156e-27
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6539371548203123,
+              "mean_tmcv": 1.7900989332956605,
+              "mean_difference": -0.13616177847534797,
+              "total_difference": -1.6339413417041755,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -20.069122407337957,
+              "p": 5.150110714937108e-10,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7793143062912704,
+                  "tmcv": 1.8668181640584396,
+                  "difference": -0.08750385776716918
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.6711983520691744,
+                  "tmcv": 1.8063611693033295,
+                  "difference": -0.13516281723415502
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6184599432635616,
+                  "tmcv": 1.7665210569924312,
+                  "difference": -0.14806111372886965
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6084812499534447,
+                  "tmcv": 1.7637245122500391,
+                  "difference": -0.15524326229659446
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.606492422645139,
+                  "tmcv": 1.7610390842144699,
+                  "difference": -0.15454666156933095
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.613678136322897,
+                  "tmcv": 1.7629023041836849,
+                  "difference": -0.14922416786078796
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.6203470729032325,
+                  "tmcv": 1.7682649716385943,
+                  "difference": -0.14791789873536176
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6136042736863938,
+                  "tmcv": 1.7650323000223063,
+                  "difference": -0.15142802633591246
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6118744079178322,
+                  "tmcv": 1.762327874021871,
+                  "difference": -0.15045346610403887
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.667312346253408,
+                  "tmcv": 1.796624585895376,
+                  "difference": -0.12931223964196792
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.6731852182021205,
+                  "tmcv": 1.807582955920442,
+                  "difference": -0.13439773771832142
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.763298128335275,
+                  "tmcv": 1.853988221046941,
+                  "difference": -0.09069009271166584
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7379369288985733,
+                "mean_tmcv": 1.8423891848029033,
+                "mean_difference": -0.10445225590433001
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.6111445386207148,
+                "mean_tmcv": 1.7637615511523135,
+                "mean_difference": -0.15261701253159835
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.6158764943041746,
+                "mean_tmcv": 1.765399858614862,
+                "mean_difference": -0.14952336431068738
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6507906574577869,
+                "mean_tmcv": 1.7888451386125628,
+                "mean_difference": -0.13805448115477606
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.13618701345398757,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.7222480765511959,
+              "p": 0.4737204010496533,
+              "ew_mean_difference": 1.1530856228466166,
+              "ew_positive": 24,
+              "ew_t": 113.61470518481843,
+              "ew_p": 3.914687866859291e-33,
+              "ns_mean_difference": -1.4254596497545915,
+              "ns_positive": 0,
+              "ns_t": -55.2011263475133,
+              "ns_p": 5.96170261817995e-26
+            }
+          }
+        }
+      }
+    },
+    "exclude_modern_harbors": {
+      "by_imcv_m": {
+        "500": {
+          "500": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 2.431839627469562,
+              "mean_difference": -0.18675789602433443,
+              "total_difference": -2.241094752292013,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -24.109837511452763,
+              "p": 7.137910529668171e-11,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 2.5502552046720797,
+                  "difference": -0.1324549378591402
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 2.4554170272804514,
+                  "difference": -0.18650177751835484
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 2.396317744584305,
+                  "difference": -0.19996234420706838
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 2.392221855914011,
+                  "difference": -0.21001214126629586
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 2.3875976170014312,
+                  "difference": -0.20803923946208602
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 2.3903684563557235,
+                  "difference": -0.20077592167428993
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 2.4001733168678516,
+                  "difference": -0.20074122937971017
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 2.394133044574295,
+                  "difference": -0.20479131977285103
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 2.3894646000905038,
+                  "difference": -0.20243711867822878
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 2.441109998991333,
+                  "difference": -0.17743637309622562
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 2.45436095616214,
+                  "difference": -0.1835604526109691
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 2.5306557071406206,
+                  "difference": -0.13438189676679313
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 2.5121093130310506,
+                "mean_difference": -0.15111287071476273
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 2.392045739166582,
+                "mean_difference": -0.20600457497848343
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 2.394891605932623,
+                "mean_difference": -0.20210282360895038
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 2.4283118517479925,
+                "mean_difference": -0.18781131479514115
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.18675789602433443,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.7804489808351244,
+              "p": 0.4390397310872368,
+              "ew_mean_difference": 1.448118066524355,
+              "ew_positive": 24,
+              "ew_t": 115.89943086879578,
+              "ew_p": 2.4783043324544856e-33,
+              "ns_mean_difference": -1.8216338585730238,
+              "ns_positive": 0,
+              "ns_t": -47.782438446466074,
+              "ns_p": 1.6032352982339102e-24
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 2.045023373121725,
+              "mean_difference": 0.20005835832350263,
+              "total_difference": 2.4007002998820317,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 18.77216045431948,
+              "p": 1.0534306657703489e-09,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 2.1421011563051455,
+                  "difference": 0.27569911050779394
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 2.0644885498032295,
+                  "difference": 0.2044266999588671
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 2.015779876485828,
+                  "difference": 0.18057552389140863
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 2.0123980621150435,
+                  "difference": 0.1698116525326716
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 2.0087396926069623,
+                  "difference": 0.17081868493238295
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 2.011047930302605,
+                  "difference": 0.17854460437882835
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 2.0185630385323985,
+                  "difference": 0.18086904895574296
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 2.0139691685637247,
+                  "difference": 0.1753725562377193
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 2.0102643896513066,
+                  "difference": 0.17676309176096838
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 2.052692825974292,
+                  "difference": 0.21098079992081553
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 2.0644469403854675,
+                  "difference": 0.2063535631657034
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 2.125788846734698,
+                  "difference": 0.27048496363912955
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 2.110792850947691,
+                "mean_difference": 0.2502035913685969
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 2.0123058770692777,
+                "mean_difference": 0.17373528711882105
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 2.0145267124662425,
+                "mean_difference": 0.1782620698574302
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 2.0424680520036884,
+                "mean_difference": 0.19803248494916245
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.20005835832350263,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 0.824080544179554,
+              "p": 0.4140562877614993,
+              "ew_mean_difference": 1.8591822181071844,
+              "ew_positive": 24,
+              "ew_t": 127.52729067627486,
+              "ew_p": 2.7579040700814112e-34,
+              "ns_mean_difference": -1.4590655014601792,
+              "ns_positive": 0,
+              "ns_t": -40.65269966510797,
+              "ns_p": 6.322702031760111e-23
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 1.7626987210170804,
+              "mean_difference": 0.48238301042814724,
+              "total_difference": 5.788596125137767,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 35.78369337200036,
+              "p": 9.764470502290915e-13,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 1.8389032098677842,
+                  "difference": 0.5788970569451553
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 1.778795233104944,
+                  "difference": 0.49012001665715266
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 1.739311602508923,
+                  "difference": 0.45704379786831373
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 1.7366204016171398,
+                  "difference": 0.44558931303057525
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 1.7339042300494971,
+                  "difference": 0.4456541474898481
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 1.7357556708387867,
+                  "difference": 0.4538368638426469
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 1.7411459082643386,
+                  "difference": 0.4582861792238029
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 1.7378073360034574,
+                  "difference": 0.4515343887979866
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 1.7351255371491374,
+                  "difference": 0.45190194426313757
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 1.7693053614890897,
+                  "difference": 0.4943682644060179
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 1.7800085435051112,
+                  "difference": 0.49079196004605974
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 1.8257016178067575,
+                  "difference": 0.5705721925670699
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 1.8144666869264954,
+                "mean_difference": 0.5465297553897926
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 1.73661207805852,
+                "mean_difference": 0.44942908612957905
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 1.7382363050355274,
+                "mean_difference": 0.45455247728814546
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 1.7614798140477792,
+                "mean_difference": 0.47902072290507175
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.48238301042814724,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 1.9418393807812955,
+              "p": 0.0581638752239503,
+              "ew_mean_difference": 2.1804844317950205,
+              "ew_positive": 24,
+              "ew_t": 128.47925375271794,
+              "ew_p": 2.3248346226236915e-34,
+              "ns_mean_difference": -1.2157184109387262,
+              "ns_positive": 0,
+              "ns_t": -35.45425710227065,
+              "ns_p": 1.4025409154092729e-21
+            }
+          }
+        },
+        "1000": {
+          "500": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 2.0434578582754783,
+              "mean_tmcv": 2.431839627469562,
+              "mean_difference": -0.38838176919408357,
+              "total_difference": -4.660581230329003,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -70.17150769720473,
+              "p": 6.114452972749636e-16,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.2002360998892803,
+                  "tmcv": 2.5502552046720797,
+                  "difference": -0.3500191047827994
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.064972299314657,
+                  "tmcv": 2.4554170272804514,
+                  "difference": -0.3904447279657943
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9992259418723706,
+                  "tmcv": 2.396317744584305,
+                  "difference": -0.39709180271193456
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.986615860435279,
+                  "tmcv": 2.392221855914011,
+                  "difference": -0.4056059954787319
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.9840641898907645,
+                  "tmcv": 2.3875976170014312,
+                  "difference": -0.40353342711066675
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.993075085891823,
+                  "tmcv": 2.3903684563557235,
+                  "difference": -0.39729337046390056
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.002096205131545,
+                  "tmcv": 2.4001733168678516,
+                  "difference": -0.39807711173630667
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.992954133183211,
+                  "tmcv": 2.394133044574295,
+                  "difference": -0.40117891139108397
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9907723002110622,
+                  "tmcv": 2.3894646000905038,
+                  "difference": -0.39869229987944155
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.060257291882042,
+                  "tmcv": 2.441109998991333,
+                  "difference": -0.3808527071092911
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0666770519448114,
+                  "tmcv": 2.45436095616214,
+                  "difference": -0.38768390421732857
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1805478396588973,
+                  "tmcv": 2.5306557071406206,
+                  "difference": -0.3501078674817233
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.148585412954278,
+                "mean_tmcv": 2.5121093130310506,
+                "mean_difference": -0.3635239000767723
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.989968664066138,
+                "mean_tmcv": 2.392045739166582,
+                "mean_difference": -0.4020770751004444
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9960418080688598,
+                "mean_tmcv": 2.394891605932623,
+                "mean_difference": -0.39884979786376373
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0392355480126385,
+                "mean_tmcv": 2.4283118517479925,
+                "mean_difference": -0.38907630373535373
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.3883817691940834,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -1.7790220684009423,
+              "p": 0.08170371389667416,
+              "ew_mean_difference": 1.1030665101811883,
+              "ew_positive": 24,
+              "ew_t": 104.34666827022754,
+              "ew_p": 2.7612281613102954e-32,
+              "ns_mean_difference": -1.8798300485693549,
+              "ns_positive": 0,
+              "ns_t": -53.26814686975671,
+              "ns_p": 1.3451321236224829e-25
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.0434578582754783,
+              "mean_tmcv": 2.045023373121725,
+              "mean_difference": -0.001565514846246489,
+              "total_difference": -0.018786178154957867,
+              "positive_scenarios": 5,
+              "n": 12,
+              "t": -0.18576641080236037,
+              "p": 0.8560091731732287,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.2002360998892803,
+                  "tmcv": 2.1421011563051455,
+                  "difference": 0.058134943584134735
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.064972299314657,
+                  "tmcv": 2.0644885498032295,
+                  "difference": 0.00048374951142760025
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9992259418723706,
+                  "tmcv": 2.015779876485828,
+                  "difference": -0.016553934613457555
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.986615860435279,
+                  "tmcv": 2.0123980621150435,
+                  "difference": -0.025782201679764416
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.9840641898907645,
+                  "tmcv": 2.0087396926069623,
+                  "difference": -0.024675502716197784
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.993075085891823,
+                  "tmcv": 2.011047930302605,
+                  "difference": -0.017972844410782285
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.002096205131545,
+                  "tmcv": 2.0185630385323985,
+                  "difference": -0.01646683340085353
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.992954133183211,
+                  "tmcv": 2.0139691685637247,
+                  "difference": -0.021015035380513636
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9907723002110622,
+                  "tmcv": 2.0102643896513066,
+                  "difference": -0.019492089440244387
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.060257291882042,
+                  "tmcv": 2.052692825974292,
+                  "difference": 0.007564465907750062
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0666770519448114,
+                  "tmcv": 2.0644469403854675,
+                  "difference": 0.002230111559343939
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1805478396588973,
+                  "tmcv": 2.125788846734698,
+                  "difference": 0.05475899292419939
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.148585412954278,
+                "mean_tmcv": 2.110792850947691,
+                "mean_difference": 0.03779256200658724
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.989968664066138,
+                "mean_tmcv": 2.0123058770692777,
+                "mean_difference": -0.022337213003139917
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9960418080688598,
+                "mean_tmcv": 2.0145267124662425,
+                "mean_difference": -0.01848490439738315
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0392355480126385,
+                "mean_tmcv": 2.0424680520036884,
+                "mean_difference": -0.0032325039910501285
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.001565514846246489,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.007059054434595951,
+              "p": 0.9943976142849156,
+              "ew_mean_difference": 1.5141306617640178,
+              "ew_positive": 24,
+              "ew_t": 122.06509466063001,
+              "ew_p": 7.537501015289962e-34,
+              "ns_mean_difference": -1.5172616914565105,
+              "ns_positive": 0,
+              "ns_t": -45.96535395813853,
+              "ns_p": 3.8762379388534936e-24
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.0434578582754783,
+              "mean_tmcv": 1.7626987210170804,
+              "mean_difference": 0.28075913725839813,
+              "total_difference": 3.3691096471007773,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 24.964889515495823,
+              "p": 4.895999184272955e-11,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.2002360998892803,
+                  "tmcv": 1.8389032098677842,
+                  "difference": 0.36133289002149604
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.064972299314657,
+                  "tmcv": 1.778795233104944,
+                  "difference": 0.28617706620971317
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9992259418723706,
+                  "tmcv": 1.739311602508923,
+                  "difference": 0.25991433936344754
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.986615860435279,
+                  "tmcv": 1.7366204016171398,
+                  "difference": 0.24999545881813923
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.9840641898907645,
+                  "tmcv": 1.7339042300494971,
+                  "difference": 0.2501599598412674
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.993075085891823,
+                  "tmcv": 1.7357556708387867,
+                  "difference": 0.25731941505303624
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.002096205131545,
+                  "tmcv": 1.7411459082643386,
+                  "difference": 0.2609502968672064
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.992954133183211,
+                  "tmcv": 1.7378073360034574,
+                  "difference": 0.25514679717975364
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9907723002110622,
+                  "tmcv": 1.7351255371491374,
+                  "difference": 0.2556467630619248
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.060257291882042,
+                  "tmcv": 1.7693053614890897,
+                  "difference": 0.2909519303929524
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0666770519448114,
+                  "tmcv": 1.7800085435051112,
+                  "difference": 0.28666850843970026
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1805478396588973,
+                  "tmcv": 1.8257016178067575,
+                  "difference": 0.35484622185213976
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.148585412954278,
+                "mean_tmcv": 1.8144666869264954,
+                "mean_difference": 0.334118726027783
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.989968664066138,
+                "mean_tmcv": 1.73661207805852,
+                "mean_difference": 0.25335658600761807
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9960418080688598,
+                "mean_tmcv": 1.7382363050355274,
+                "mean_difference": 0.2578055030333321
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0392355480126385,
+                "mean_tmcv": 1.7614798140477792,
+                "mean_difference": 0.27775573396485914
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.28075913725839813,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 1.2345486393210061,
+              "p": 0.22313543770434088,
+              "ew_mean_difference": 1.8354328754518539,
+              "ew_positive": 24,
+              "ew_t": 125.040196739194,
+              "ew_p": 4.335480872044056e-34,
+              "ns_mean_difference": -1.2739146009350575,
+              "ns_positive": 0,
+              "ns_t": -40.618421232827465,
+              "ns_p": 6.444922396582151e-23
+            }
+          }
+        },
+        "2000": {
+          "500": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6532582656727437,
+              "mean_tmcv": 2.431839627469562,
+              "mean_difference": -0.7785813617968186,
+              "total_difference": -9.342976341561823,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -533.2231476176129,
+              "p": 1.2675420782159063e-25,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7785842254431818,
+                  "tmcv": 2.5502552046720797,
+                  "difference": -0.7716709792288978
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.670514890400211,
+                  "tmcv": 2.4554170272804514,
+                  "difference": -0.7849021368802405
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6177939245226551,
+                  "tmcv": 2.396317744584305,
+                  "difference": -0.77852382006165
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6078225817684813,
+                  "tmcv": 2.392221855914011,
+                  "difference": -0.7843992741455297
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.6058334998438655,
+                  "tmcv": 2.3875976170014312,
+                  "difference": -0.7817641171575658
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.6130149337811586,
+                  "tmcv": 2.3903684563557235,
+                  "difference": -0.7773535225745649
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.619680605879433,
+                  "tmcv": 2.4001733168678516,
+                  "difference": -0.7804927109884185
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6129417287159848,
+                  "tmcv": 2.394133044574295,
+                  "difference": -0.7811913158583101
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6112121908385335,
+                  "tmcv": 2.3894646000905038,
+                  "difference": -0.7782524092519703
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.6666284070113957,
+                  "tmcv": 2.441109998991333,
+                  "difference": -0.7744815919799375
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.67250402304682,
+                  "tmcv": 2.45436095616214,
+                  "difference": -0.78185693311532
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.7625681768212031,
+                  "tmcv": 2.5306557071406206,
+                  "difference": -0.7680875303194175
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7372224308881987,
+                "mean_tmcv": 2.5121093130310506,
+                "mean_difference": -0.774886882142852
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.610483335378334,
+                "mean_tmcv": 2.392045739166582,
+                "mean_difference": -0.7815624037882486
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.615212422792192,
+                "mean_tmcv": 2.394891605932623,
+                "mean_difference": -0.7796791831404312
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6501148736322495,
+                "mean_tmcv": 2.4283118517479925,
+                "mean_difference": -0.7781969781157425
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.7785813617968186,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -4.453433783769784,
+              "p": 5.1926472437296604e-05,
+              "ew_mean_difference": 0.4151632649148819,
+              "ew_positive": 24,
+              "ew_t": 53.52022400421156,
+              "ew_p": 1.2077292368286873e-25,
+              "ns_mean_difference": -1.9723259885085191,
+              "ns_positive": 0,
+              "ns_t": -64.31343318707667,
+              "ns_p": 1.8142650777443326e-27
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6532582656727437,
+              "mean_tmcv": 2.045023373121725,
+              "mean_difference": -0.3917651074489814,
+              "total_difference": -4.701181289387777,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -95.83371327240138,
+              "p": 1.993911489608251e-17,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7785842254431818,
+                  "tmcv": 2.1421011563051455,
+                  "difference": -0.3635169308619637
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.670514890400211,
+                  "tmcv": 2.0644885498032295,
+                  "difference": -0.39397365940301854
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6177939245226551,
+                  "tmcv": 2.015779876485828,
+                  "difference": -0.397985951963173
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6078225817684813,
+                  "tmcv": 2.0123980621150435,
+                  "difference": -0.4045754803465622
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.6058334998438655,
+                  "tmcv": 2.0087396926069623,
+                  "difference": -0.4029061927630968
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.6130149337811586,
+                  "tmcv": 2.011047930302605,
+                  "difference": -0.39803299652144664
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.619680605879433,
+                  "tmcv": 2.0185630385323985,
+                  "difference": -0.3988824326529654
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6129417287159848,
+                  "tmcv": 2.0139691685637247,
+                  "difference": -0.4010274398477398
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6112121908385335,
+                  "tmcv": 2.0102643896513066,
+                  "difference": -0.3990521988127731
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.6666284070113957,
+                  "tmcv": 2.052692825974292,
+                  "difference": -0.38606441896289634
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.67250402304682,
+                  "tmcv": 2.0644469403854675,
+                  "difference": -0.3919429173386475
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.7625681768212031,
+                  "tmcv": 2.125788846734698,
+                  "difference": -0.3632206699134948
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7372224308881987,
+                "mean_tmcv": 2.110792850947691,
+                "mean_difference": -0.3735704200594923
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.610483335378334,
+                "mean_tmcv": 2.0123058770692777,
+                "mean_difference": -0.401822541690944
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.615212422792192,
+                "mean_tmcv": 2.0145267124662425,
+                "mean_difference": -0.39931428967405064
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6501148736322495,
+                "mean_tmcv": 2.0424680520036884,
+                "mean_difference": -0.39235317837143896
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.39176510744898146,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -2.197699970236244,
+              "p": 0.032932985276016076,
+              "ew_mean_difference": 0.8262274164977116,
+              "ew_positive": 24,
+              "ew_t": 98.08838413507713,
+              "ew_p": 1.1417599901954633e-31,
+              "ns_mean_difference": -1.6097576313956745,
+              "ns_positive": 0,
+              "ns_t": -56.90276556893861,
+              "ns_p": 2.9800389504926615e-26
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6532582656727437,
+              "mean_tmcv": 1.7626987210170804,
+              "mean_difference": -0.10944045534433693,
+              "total_difference": -1.313285464132043,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -15.911494151595976,
+              "p": 6.115477174229173e-09,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7785842254431818,
+                  "tmcv": 1.8389032098677842,
+                  "difference": -0.06031898442460237
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.670514890400211,
+                  "tmcv": 1.778795233104944,
+                  "difference": -0.10828034270473297
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6177939245226551,
+                  "tmcv": 1.739311602508923,
+                  "difference": -0.12151767798626789
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6078225817684813,
+                  "tmcv": 1.7366204016171398,
+                  "difference": -0.12879781984865857
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.6058334998438655,
+                  "tmcv": 1.7339042300494971,
+                  "difference": -0.12807073020563164
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.6130149337811586,
+                  "tmcv": 1.7357556708387867,
+                  "difference": -0.12274073705762811
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.619680605879433,
+                  "tmcv": 1.7411459082643386,
+                  "difference": -0.1214653023849055
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6129417287159848,
+                  "tmcv": 1.7378073360034574,
+                  "difference": -0.12486560728747254
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6112121908385335,
+                  "tmcv": 1.7351255371491374,
+                  "difference": -0.12391334631060391
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.6666284070113957,
+                  "tmcv": 1.7693053614890897,
+                  "difference": -0.10267695447769398
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.67250402304682,
+                  "tmcv": 1.7800085435051112,
+                  "difference": -0.10750452045829118
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.7625681768212031,
+                  "tmcv": 1.8257016178067575,
+                  "difference": -0.0631334409855544
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7372224308881987,
+                "mean_tmcv": 1.8144666869264954,
+                "mean_difference": -0.07724425603829659
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.610483335378334,
+                "mean_tmcv": 1.73661207805852,
+                "mean_difference": -0.12612874268018603
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.615212422792192,
+                "mean_tmcv": 1.7382363050355274,
+                "mean_difference": -0.12302388224333538
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6501148736322495,
+                "mean_tmcv": 1.7614798140477792,
+                "mean_difference": -0.11136494041552969
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.10944045534433693,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.5951550972775151,
+              "p": 0.5545946906684993,
+              "ew_mean_difference": 1.1475296301855475,
+              "ew_positive": 24,
+              "ew_t": 113.61571757215135,
+              "ew_p": 3.913887021637611e-33,
+              "ns_mean_difference": -1.3664105408742213,
+              "ns_positive": 0,
+              "ns_t": -51.463229191290665,
+              "ns_p": 2.9534992168103707e-25
+            }
+          }
+        }
+      }
+    },
+    "exclude_modern_harbours": {
+      "by_imcv_m": {
+        "500": {
+          "500": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 2.431839627469562,
+              "mean_difference": -0.18675789602433443,
+              "total_difference": -2.241094752292013,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -24.109837511452763,
+              "p": 7.137910529668171e-11,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 2.5502552046720797,
+                  "difference": -0.1324549378591402
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 2.4554170272804514,
+                  "difference": -0.18650177751835484
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 2.396317744584305,
+                  "difference": -0.19996234420706838
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 2.392221855914011,
+                  "difference": -0.21001214126629586
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 2.3875976170014312,
+                  "difference": -0.20803923946208602
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 2.3903684563557235,
+                  "difference": -0.20077592167428993
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 2.4001733168678516,
+                  "difference": -0.20074122937971017
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 2.394133044574295,
+                  "difference": -0.20479131977285103
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 2.3894646000905038,
+                  "difference": -0.20243711867822878
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 2.441109998991333,
+                  "difference": -0.17743637309622562
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 2.45436095616214,
+                  "difference": -0.1835604526109691
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 2.5306557071406206,
+                  "difference": -0.13438189676679313
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 2.5121093130310506,
+                "mean_difference": -0.15111287071476273
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 2.392045739166582,
+                "mean_difference": -0.20600457497848343
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 2.394891605932623,
+                "mean_difference": -0.20210282360895038
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 2.4283118517479925,
+                "mean_difference": -0.18781131479514115
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.18675789602433443,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.7804489808351244,
+              "p": 0.4390397310872368,
+              "ew_mean_difference": 1.448118066524355,
+              "ew_positive": 24,
+              "ew_t": 115.89943086879578,
+              "ew_p": 2.4783043324544856e-33,
+              "ns_mean_difference": -1.8216338585730238,
+              "ns_positive": 0,
+              "ns_t": -47.782438446466074,
+              "ns_p": 1.6032352982339102e-24
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 2.045023373121725,
+              "mean_difference": 0.20005835832350263,
+              "total_difference": 2.4007002998820317,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 18.77216045431948,
+              "p": 1.0534306657703489e-09,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 2.1421011563051455,
+                  "difference": 0.27569911050779394
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 2.0644885498032295,
+                  "difference": 0.2044266999588671
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 2.015779876485828,
+                  "difference": 0.18057552389140863
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 2.0123980621150435,
+                  "difference": 0.1698116525326716
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 2.0087396926069623,
+                  "difference": 0.17081868493238295
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 2.011047930302605,
+                  "difference": 0.17854460437882835
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 2.0185630385323985,
+                  "difference": 0.18086904895574296
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 2.0139691685637247,
+                  "difference": 0.1753725562377193
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 2.0102643896513066,
+                  "difference": 0.17676309176096838
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 2.052692825974292,
+                  "difference": 0.21098079992081553
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 2.0644469403854675,
+                  "difference": 0.2063535631657034
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 2.125788846734698,
+                  "difference": 0.27048496363912955
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 2.110792850947691,
+                "mean_difference": 0.2502035913685969
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 2.0123058770692777,
+                "mean_difference": 0.17373528711882105
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 2.0145267124662425,
+                "mean_difference": 0.1782620698574302
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 2.0424680520036884,
+                "mean_difference": 0.19803248494916245
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.20005835832350263,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 0.824080544179554,
+              "p": 0.4140562877614993,
+              "ew_mean_difference": 1.8591822181071844,
+              "ew_positive": 24,
+              "ew_t": 127.52729067627486,
+              "ew_p": 2.7579040700814112e-34,
+              "ns_mean_difference": -1.4590655014601792,
+              "ns_positive": 0,
+              "ns_t": -40.65269966510797,
+              "ns_p": 6.322702031760111e-23
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 500,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.245081731445228,
+              "mean_tmcv": 1.7626987210170804,
+              "mean_difference": 0.48238301042814724,
+              "total_difference": 5.788596125137767,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 35.78369337200036,
+              "p": 9.764470502290915e-13,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.4178002668129395,
+                  "tmcv": 1.8389032098677842,
+                  "difference": 0.5788970569451553
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.2689152497620966,
+                  "tmcv": 1.778795233104944,
+                  "difference": 0.49012001665715266
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 2.1963554003772368,
+                  "tmcv": 1.739311602508923,
+                  "difference": 0.45704379786831373
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 2.182209714647715,
+                  "tmcv": 1.7366204016171398,
+                  "difference": 0.44558931303057525
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 2.1795583775393452,
+                  "tmcv": 1.7339042300494971,
+                  "difference": 0.4456541474898481
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 2.1895925346814336,
+                  "tmcv": 1.7357556708387867,
+                  "difference": 0.4538368638426469
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.1994320874881415,
+                  "tmcv": 1.7411459082643386,
+                  "difference": 0.4582861792238029
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 2.189341724801444,
+                  "tmcv": 1.7378073360034574,
+                  "difference": 0.4515343887979866
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 2.187027481412275,
+                  "tmcv": 1.7351255371491374,
+                  "difference": 0.45190194426313757
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.2636736258951076,
+                  "tmcv": 1.7693053614890897,
+                  "difference": 0.4943682644060179
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.270800503551171,
+                  "tmcv": 1.7800085435051112,
+                  "difference": 0.49079196004605974
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.3962738103738275,
+                  "tmcv": 1.8257016178067575,
+                  "difference": 0.5705721925670699
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.360996442316288,
+                "mean_tmcv": 1.8144666869264954,
+                "mean_difference": 0.5465297553897926
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 2.186041164188099,
+                "mean_tmcv": 1.73661207805852,
+                "mean_difference": 0.44942908612957905
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 2.192788782323673,
+                "mean_tmcv": 1.7382363050355274,
+                "mean_difference": 0.45455247728814546
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.2405005369528515,
+                "mean_tmcv": 1.7614798140477792,
+                "mean_difference": 0.47902072290507175
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.48238301042814724,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 1.9418393807812955,
+              "p": 0.0581638752239503,
+              "ew_mean_difference": 2.1804844317950205,
+              "ew_positive": 24,
+              "ew_t": 128.47925375271794,
+              "ew_p": 2.3248346226236915e-34,
+              "ns_mean_difference": -1.2157184109387262,
+              "ns_positive": 0,
+              "ns_t": -35.45425710227065,
+              "ns_p": 1.4025409154092729e-21
+            }
+          }
+        },
+        "1000": {
+          "500": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 2.0434578582754783,
+              "mean_tmcv": 2.431839627469562,
+              "mean_difference": -0.38838176919408357,
+              "total_difference": -4.660581230329003,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -70.17150769720473,
+              "p": 6.114452972749636e-16,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.2002360998892803,
+                  "tmcv": 2.5502552046720797,
+                  "difference": -0.3500191047827994
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.064972299314657,
+                  "tmcv": 2.4554170272804514,
+                  "difference": -0.3904447279657943
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9992259418723706,
+                  "tmcv": 2.396317744584305,
+                  "difference": -0.39709180271193456
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.986615860435279,
+                  "tmcv": 2.392221855914011,
+                  "difference": -0.4056059954787319
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.9840641898907645,
+                  "tmcv": 2.3875976170014312,
+                  "difference": -0.40353342711066675
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.993075085891823,
+                  "tmcv": 2.3903684563557235,
+                  "difference": -0.39729337046390056
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.002096205131545,
+                  "tmcv": 2.4001733168678516,
+                  "difference": -0.39807711173630667
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.992954133183211,
+                  "tmcv": 2.394133044574295,
+                  "difference": -0.40117891139108397
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9907723002110622,
+                  "tmcv": 2.3894646000905038,
+                  "difference": -0.39869229987944155
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.060257291882042,
+                  "tmcv": 2.441109998991333,
+                  "difference": -0.3808527071092911
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0666770519448114,
+                  "tmcv": 2.45436095616214,
+                  "difference": -0.38768390421732857
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1805478396588973,
+                  "tmcv": 2.5306557071406206,
+                  "difference": -0.3501078674817233
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.148585412954278,
+                "mean_tmcv": 2.5121093130310506,
+                "mean_difference": -0.3635239000767723
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.989968664066138,
+                "mean_tmcv": 2.392045739166582,
+                "mean_difference": -0.4020770751004444
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9960418080688598,
+                "mean_tmcv": 2.394891605932623,
+                "mean_difference": -0.39884979786376373
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0392355480126385,
+                "mean_tmcv": 2.4283118517479925,
+                "mean_difference": -0.38907630373535373
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.3883817691940834,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -1.7790220684009423,
+              "p": 0.08170371389667416,
+              "ew_mean_difference": 1.1030665101811883,
+              "ew_positive": 24,
+              "ew_t": 104.34666827022754,
+              "ew_p": 2.7612281613102954e-32,
+              "ns_mean_difference": -1.8798300485693549,
+              "ns_positive": 0,
+              "ns_t": -53.26814686975671,
+              "ns_p": 1.3451321236224829e-25
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.0434578582754783,
+              "mean_tmcv": 2.045023373121725,
+              "mean_difference": -0.001565514846246489,
+              "total_difference": -0.018786178154957867,
+              "positive_scenarios": 5,
+              "n": 12,
+              "t": -0.18576641080236037,
+              "p": 0.8560091731732287,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.2002360998892803,
+                  "tmcv": 2.1421011563051455,
+                  "difference": 0.058134943584134735
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.064972299314657,
+                  "tmcv": 2.0644885498032295,
+                  "difference": 0.00048374951142760025
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9992259418723706,
+                  "tmcv": 2.015779876485828,
+                  "difference": -0.016553934613457555
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.986615860435279,
+                  "tmcv": 2.0123980621150435,
+                  "difference": -0.025782201679764416
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.9840641898907645,
+                  "tmcv": 2.0087396926069623,
+                  "difference": -0.024675502716197784
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.993075085891823,
+                  "tmcv": 2.011047930302605,
+                  "difference": -0.017972844410782285
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.002096205131545,
+                  "tmcv": 2.0185630385323985,
+                  "difference": -0.01646683340085353
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.992954133183211,
+                  "tmcv": 2.0139691685637247,
+                  "difference": -0.021015035380513636
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9907723002110622,
+                  "tmcv": 2.0102643896513066,
+                  "difference": -0.019492089440244387
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.060257291882042,
+                  "tmcv": 2.052692825974292,
+                  "difference": 0.007564465907750062
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0666770519448114,
+                  "tmcv": 2.0644469403854675,
+                  "difference": 0.002230111559343939
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1805478396588973,
+                  "tmcv": 2.125788846734698,
+                  "difference": 0.05475899292419939
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.148585412954278,
+                "mean_tmcv": 2.110792850947691,
+                "mean_difference": 0.03779256200658724
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.989968664066138,
+                "mean_tmcv": 2.0123058770692777,
+                "mean_difference": -0.022337213003139917
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9960418080688598,
+                "mean_tmcv": 2.0145267124662425,
+                "mean_difference": -0.01848490439738315
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0392355480126385,
+                "mean_tmcv": 2.0424680520036884,
+                "mean_difference": -0.0032325039910501285
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.001565514846246489,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.007059054434595951,
+              "p": 0.9943976142849156,
+              "ew_mean_difference": 1.5141306617640178,
+              "ew_positive": 24,
+              "ew_t": 122.06509466063001,
+              "ew_p": 7.537501015289962e-34,
+              "ns_mean_difference": -1.5172616914565105,
+              "ns_positive": 0,
+              "ns_t": -45.96535395813853,
+              "ns_p": 3.8762379388534936e-24
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 1000,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 2.0434578582754783,
+              "mean_tmcv": 1.7626987210170804,
+              "mean_difference": 0.28075913725839813,
+              "total_difference": 3.3691096471007773,
+              "positive_scenarios": 12,
+              "n": 12,
+              "t": 24.964889515495823,
+              "p": 4.895999184272955e-11,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 2.2002360998892803,
+                  "tmcv": 1.8389032098677842,
+                  "difference": 0.36133289002149604
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 2.064972299314657,
+                  "tmcv": 1.778795233104944,
+                  "difference": 0.28617706620971317
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.9992259418723706,
+                  "tmcv": 1.739311602508923,
+                  "difference": 0.25991433936344754
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.986615860435279,
+                  "tmcv": 1.7366204016171398,
+                  "difference": 0.24999545881813923
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.9840641898907645,
+                  "tmcv": 1.7339042300494971,
+                  "difference": 0.2501599598412674
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.993075085891823,
+                  "tmcv": 1.7357556708387867,
+                  "difference": 0.25731941505303624
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 2.002096205131545,
+                  "tmcv": 1.7411459082643386,
+                  "difference": 0.2609502968672064
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.992954133183211,
+                  "tmcv": 1.7378073360034574,
+                  "difference": 0.25514679717975364
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.9907723002110622,
+                  "tmcv": 1.7351255371491374,
+                  "difference": 0.2556467630619248
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 2.060257291882042,
+                  "tmcv": 1.7693053614890897,
+                  "difference": 0.2909519303929524
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 2.0666770519448114,
+                  "tmcv": 1.7800085435051112,
+                  "difference": 0.28666850843970026
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 2.1805478396588973,
+                  "tmcv": 1.8257016178067575,
+                  "difference": 0.35484622185213976
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 2.148585412954278,
+                "mean_tmcv": 1.8144666869264954,
+                "mean_difference": 0.334118726027783
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.989968664066138,
+                "mean_tmcv": 1.73661207805852,
+                "mean_difference": 0.25335658600761807
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.9960418080688598,
+                "mean_tmcv": 1.7382363050355274,
+                "mean_difference": 0.2578055030333321
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 2.0392355480126385,
+                "mean_tmcv": 1.7614798140477792,
+                "mean_difference": 0.27775573396485914
+              }
+            },
+            "directional_48": {
+              "mean_difference": 0.28075913725839813,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": 1.2345486393210061,
+              "p": 0.22313543770434088,
+              "ew_mean_difference": 1.8354328754518539,
+              "ew_positive": 24,
+              "ew_t": 125.040196739194,
+              "ew_p": 4.335480872044056e-34,
+              "ns_mean_difference": -1.2739146009350575,
+              "ns_positive": 0,
+              "ns_t": -40.618421232827465,
+              "ns_p": 6.444922396582151e-23
+            }
+          }
+        },
+        "2000": {
+          "500": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 500,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6532582656727437,
+              "mean_tmcv": 2.431839627469562,
+              "mean_difference": -0.7785813617968186,
+              "total_difference": -9.342976341561823,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -533.2231476176129,
+              "p": 1.2675420782159063e-25,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7785842254431818,
+                  "tmcv": 2.5502552046720797,
+                  "difference": -0.7716709792288978
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.670514890400211,
+                  "tmcv": 2.4554170272804514,
+                  "difference": -0.7849021368802405
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6177939245226551,
+                  "tmcv": 2.396317744584305,
+                  "difference": -0.77852382006165
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6078225817684813,
+                  "tmcv": 2.392221855914011,
+                  "difference": -0.7843992741455297
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.6058334998438655,
+                  "tmcv": 2.3875976170014312,
+                  "difference": -0.7817641171575658
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.6130149337811586,
+                  "tmcv": 2.3903684563557235,
+                  "difference": -0.7773535225745649
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.619680605879433,
+                  "tmcv": 2.4001733168678516,
+                  "difference": -0.7804927109884185
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6129417287159848,
+                  "tmcv": 2.394133044574295,
+                  "difference": -0.7811913158583101
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6112121908385335,
+                  "tmcv": 2.3894646000905038,
+                  "difference": -0.7782524092519703
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.6666284070113957,
+                  "tmcv": 2.441109998991333,
+                  "difference": -0.7744815919799375
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.67250402304682,
+                  "tmcv": 2.45436095616214,
+                  "difference": -0.78185693311532
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.7625681768212031,
+                  "tmcv": 2.5306557071406206,
+                  "difference": -0.7680875303194175
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7372224308881987,
+                "mean_tmcv": 2.5121093130310506,
+                "mean_difference": -0.774886882142852
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.610483335378334,
+                "mean_tmcv": 2.392045739166582,
+                "mean_difference": -0.7815624037882486
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.615212422792192,
+                "mean_tmcv": 2.394891605932623,
+                "mean_difference": -0.7796791831404312
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6501148736322495,
+                "mean_tmcv": 2.4283118517479925,
+                "mean_difference": -0.7781969781157425
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.7785813617968186,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -4.453433783769784,
+              "p": 5.1926472437296604e-05,
+              "ew_mean_difference": 0.4151632649148819,
+              "ew_positive": 24,
+              "ew_t": 53.52022400421156,
+              "ew_p": 1.2077292368286873e-25,
+              "ns_mean_difference": -1.9723259885085191,
+              "ns_positive": 0,
+              "ns_t": -64.31343318707667,
+              "ns_p": 1.8142650777443326e-27
+            }
+          },
+          "1000": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 1000,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6532582656727437,
+              "mean_tmcv": 2.045023373121725,
+              "mean_difference": -0.3917651074489814,
+              "total_difference": -4.701181289387777,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -95.83371327240138,
+              "p": 1.993911489608251e-17,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7785842254431818,
+                  "tmcv": 2.1421011563051455,
+                  "difference": -0.3635169308619637
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.670514890400211,
+                  "tmcv": 2.0644885498032295,
+                  "difference": -0.39397365940301854
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6177939245226551,
+                  "tmcv": 2.015779876485828,
+                  "difference": -0.397985951963173
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6078225817684813,
+                  "tmcv": 2.0123980621150435,
+                  "difference": -0.4045754803465622
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.6058334998438655,
+                  "tmcv": 2.0087396926069623,
+                  "difference": -0.4029061927630968
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.6130149337811586,
+                  "tmcv": 2.011047930302605,
+                  "difference": -0.39803299652144664
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.619680605879433,
+                  "tmcv": 2.0185630385323985,
+                  "difference": -0.3988824326529654
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6129417287159848,
+                  "tmcv": 2.0139691685637247,
+                  "difference": -0.4010274398477398
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6112121908385335,
+                  "tmcv": 2.0102643896513066,
+                  "difference": -0.3990521988127731
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.6666284070113957,
+                  "tmcv": 2.052692825974292,
+                  "difference": -0.38606441896289634
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.67250402304682,
+                  "tmcv": 2.0644469403854675,
+                  "difference": -0.3919429173386475
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.7625681768212031,
+                  "tmcv": 2.125788846734698,
+                  "difference": -0.3632206699134948
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7372224308881987,
+                "mean_tmcv": 2.110792850947691,
+                "mean_difference": -0.3735704200594923
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.610483335378334,
+                "mean_tmcv": 2.0123058770692777,
+                "mean_difference": -0.401822541690944
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.615212422792192,
+                "mean_tmcv": 2.0145267124662425,
+                "mean_difference": -0.39931428967405064
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6501148736322495,
+                "mean_tmcv": 2.0424680520036884,
+                "mean_difference": -0.39235317837143896
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.39176510744898146,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -2.197699970236244,
+              "p": 0.032932985276016076,
+              "ew_mean_difference": 0.8262274164977116,
+              "ew_positive": 24,
+              "ew_t": 98.08838413507713,
+              "ew_p": 1.1417599901954633e-31,
+              "ns_mean_difference": -1.6097576313956745,
+              "ns_positive": 0,
+              "ns_t": -56.90276556893861,
+              "ns_p": 2.9800389504926615e-26
+            }
+          },
+          "2000": {
+            "imcv_buffer_m": 2000,
+            "tmcv_coastal_band_m": 2000,
+            "months_omnidirectional": {
+              "mean_imcv": 1.6532582656727437,
+              "mean_tmcv": 1.7626987210170804,
+              "mean_difference": -0.10944045534433693,
+              "total_difference": -1.313285464132043,
+              "positive_scenarios": 0,
+              "n": 12,
+              "t": -15.911494151595976,
+              "p": 6.115477174229173e-09,
+              "scenarios": [
+                {
+                  "month": 1,
+                  "month_name": "Jan",
+                  "imcv": 1.7785842254431818,
+                  "tmcv": 1.8389032098677842,
+                  "difference": -0.06031898442460237
+                },
+                {
+                  "month": 2,
+                  "month_name": "Feb",
+                  "imcv": 1.670514890400211,
+                  "tmcv": 1.778795233104944,
+                  "difference": -0.10828034270473297
+                },
+                {
+                  "month": 3,
+                  "month_name": "Mar",
+                  "imcv": 1.6177939245226551,
+                  "tmcv": 1.739311602508923,
+                  "difference": -0.12151767798626789
+                },
+                {
+                  "month": 4,
+                  "month_name": "Apr",
+                  "imcv": 1.6078225817684813,
+                  "tmcv": 1.7366204016171398,
+                  "difference": -0.12879781984865857
+                },
+                {
+                  "month": 5,
+                  "month_name": "May",
+                  "imcv": 1.6058334998438655,
+                  "tmcv": 1.7339042300494971,
+                  "difference": -0.12807073020563164
+                },
+                {
+                  "month": 6,
+                  "month_name": "Jun",
+                  "imcv": 1.6130149337811586,
+                  "tmcv": 1.7357556708387867,
+                  "difference": -0.12274073705762811
+                },
+                {
+                  "month": 7,
+                  "month_name": "Jul",
+                  "imcv": 1.619680605879433,
+                  "tmcv": 1.7411459082643386,
+                  "difference": -0.1214653023849055
+                },
+                {
+                  "month": 8,
+                  "month_name": "Aug",
+                  "imcv": 1.6129417287159848,
+                  "tmcv": 1.7378073360034574,
+                  "difference": -0.12486560728747254
+                },
+                {
+                  "month": 9,
+                  "month_name": "Sep",
+                  "imcv": 1.6112121908385335,
+                  "tmcv": 1.7351255371491374,
+                  "difference": -0.12391334631060391
+                },
+                {
+                  "month": 10,
+                  "month_name": "Oct",
+                  "imcv": 1.6666284070113957,
+                  "tmcv": 1.7693053614890897,
+                  "difference": -0.10267695447769398
+                },
+                {
+                  "month": 11,
+                  "month_name": "Nov",
+                  "imcv": 1.67250402304682,
+                  "tmcv": 1.7800085435051112,
+                  "difference": -0.10750452045829118
+                },
+                {
+                  "month": 12,
+                  "month_name": "Dec",
+                  "imcv": 1.7625681768212031,
+                  "tmcv": 1.8257016178067575,
+                  "difference": -0.0631334409855544
+                }
+              ]
+            },
+            "seasonal_omnidirectional": {
+              "Winter (DJF)": {
+                "months": [
+                  12,
+                  1,
+                  2
+                ],
+                "mean_imcv": 1.7372224308881987,
+                "mean_tmcv": 1.8144666869264954,
+                "mean_difference": -0.07724425603829659
+              },
+              "Spring (MAM)": {
+                "months": [
+                  3,
+                  4,
+                  5
+                ],
+                "mean_imcv": 1.610483335378334,
+                "mean_tmcv": 1.73661207805852,
+                "mean_difference": -0.12612874268018603
+              },
+              "Summer (JJA)": {
+                "months": [
+                  6,
+                  7,
+                  8
+                ],
+                "mean_imcv": 1.615212422792192,
+                "mean_tmcv": 1.7382363050355274,
+                "mean_difference": -0.12302388224333538
+              },
+              "Autumn (SON)": {
+                "months": [
+                  9,
+                  10,
+                  11
+                ],
+                "mean_imcv": 1.6501148736322495,
+                "mean_tmcv": 1.7614798140477792,
+                "mean_difference": -0.11136494041552969
+              }
+            },
+            "directional_48": {
+              "mean_difference": -0.10944045534433693,
+              "positive_scenarios": 24,
+              "n": 48,
+              "t": -0.5951550972775151,
+              "p": 0.5545946906684993,
+              "ew_mean_difference": 1.1475296301855475,
+              "ew_positive": 24,
+              "ew_t": 113.61571757215135,
+              "ew_p": 3.913887021637611e-33,
+              "ns_mean_difference": -1.3664105408742213,
+              "ns_positive": 0,
+              "ns_t": -51.463229191290665,
+              "ns_p": 2.9534992168103707e-25
+            }
+          }
+        }
+      }
+    }
+  },
+  "by_imcv_m": {
+    "500": {
+      "500": {
+        "imcv_buffer_m": 500,
+        "tmcv_coastal_band_m": 500,
+        "months_omnidirectional": {
+          "mean_imcv": 2.245081731445228,
+          "mean_tmcv": 2.4916594543647137,
+          "mean_difference": -0.24657772291948596,
+          "total_difference": -2.9589326750338314,
+          "positive_scenarios": 0,
+          "n": 12,
+          "t": -32.07062358000349,
+          "p": 3.2240967706084066e-12,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 2.4178002668129395,
+              "tmcv": 2.609767688962339,
+              "difference": -0.19196742214939944
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 2.2689152497620966,
+              "tmcv": 2.515475618936687,
+              "difference": -0.24656036917459057
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 2.1963554003772368,
+              "tmcv": 2.4560908013145712,
+              "difference": -0.2597354009373345
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 2.182209714647715,
+              "tmcv": 2.451712084986381,
+              "difference": -0.2695023703386661
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 2.1795583775393452,
+              "tmcv": 2.4472700071935516,
+              "difference": -0.26771162965420636
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 2.1895925346814336,
+              "tmcv": 2.4500478711062215,
+              "difference": -0.2604553364247879
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 2.1994320874881415,
+              "tmcv": 2.4594829155669924,
+              "difference": -0.26005082807885094
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 2.189341724801444,
+              "tmcv": 2.4539803221617236,
+              "difference": -0.2646385973602796
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 2.187027481412275,
+              "tmcv": 2.4493123265146375,
+              "difference": -0.2622848451023625
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 2.2636736258951076,
+              "tmcv": 2.5005513145105858,
+              "difference": -0.2368776886154782
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 2.270800503551171,
+              "tmcv": 2.514623285754581,
+              "difference": -0.24382278220341025
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 2.3962738103738275,
+              "tmcv": 2.5915992153682925,
+              "difference": -0.19532540499446505
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 2.360996442316288,
+            "mean_tmcv": 2.5722808410891065,
+            "mean_difference": -0.21128439877281835
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 2.186041164188099,
+            "mean_tmcv": 2.451690964498168,
+            "mean_difference": -0.26564980031006896
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 2.192788782323673,
+            "mean_tmcv": 2.454503702944979,
+            "mean_difference": -0.26171492062130614
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 2.2405005369528515,
+            "mean_tmcv": 2.488162308926601,
+            "mean_difference": -0.2476617719737503
+          }
+        },
+        "directional_48": {
+          "mean_difference": -0.2467261004704282,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": -0.9675308393597822,
+          "p": 0.3382312999405168,
+          "ew_mean_difference": 1.496748073717333,
+          "ew_positive": 24,
+          "ew_t": 116.54736913637169,
+          "ew_p": 2.180512459096091e-33,
+          "ns_mean_difference": -1.99020027465819,
+          "ns_positive": 0,
+          "ns_t": -55.631079264774364,
+          "ns_p": 4.9937161223207023e-26
+        }
+      },
+      "1000": {
+        "imcv_buffer_m": 500,
+        "tmcv_coastal_band_m": 1000,
+        "months_omnidirectional": {
+          "mean_imcv": 2.245081731445228,
+          "mean_tmcv": 2.089613416528318,
+          "mean_difference": 0.1554683149169095,
+          "total_difference": 1.8656197790029139,
+          "positive_scenarios": 12,
+          "n": 12,
+          "t": 14.715654899640684,
+          "p": 1.3937819101280016e-08,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 2.4178002668129395,
+              "tmcv": 2.1868968011596897,
+              "difference": 0.23090346565324982
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 2.2689152497620966,
+              "tmcv": 2.109282015354356,
+              "difference": 0.1596332344077407
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 2.1963554003772368,
+              "tmcv": 2.0602181213430097,
+              "difference": 0.136137279034227
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 2.182209714647715,
+              "tmcv": 2.0566483387123826,
+              "difference": 0.12556137593533245
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 2.1795583775393452,
+              "tmcv": 2.0530909353118156,
+              "difference": 0.1264674422275296
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 2.1895925346814336,
+              "tmcv": 2.0554054076358925,
+              "difference": 0.13418712704554103
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 2.1994320874881415,
+              "tmcv": 2.062775964702492,
+              "difference": 0.13665612278564954
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 2.189341724801444,
+              "tmcv": 2.0584512362271186,
+              "difference": 0.1308904885743254
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 2.187027481412275,
+              "tmcv": 2.0547413485967247,
+              "difference": 0.13228613281555024
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 2.2636736258951076,
+              "tmcv": 2.0970741979830887,
+              "difference": 0.16659942791201887
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 2.270800503551171,
+              "tmcv": 2.1093096732804173,
+              "difference": 0.16149083027075362
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 2.3962738103738275,
+              "tmcv": 2.171466958032832,
+              "difference": 0.22480685234099562
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 2.360996442316288,
+            "mean_tmcv": 2.155881924848959,
+            "mean_difference": 0.2051145174673287
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 2.186041164188099,
+            "mean_tmcv": 2.056652465122403,
+            "mean_difference": 0.12938869906569636
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 2.192788782323673,
+            "mean_tmcv": 2.058877536188501,
+            "mean_difference": 0.133911246135172
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 2.2405005369528515,
+            "mean_tmcv": 2.0870417399534102,
+            "mean_difference": 0.1534587969994409
+          }
+        },
+        "directional_48": {
+          "mean_difference": 0.15540746468906885,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": 0.6159387869701044,
+          "p": 0.5409065553314735,
+          "ew_mean_difference": 1.8805074945466664,
+          "ew_positive": 24,
+          "ew_t": 127.44796449041745,
+          "ew_p": 2.7976024786757976e-34,
+          "ns_mean_difference": -1.5696925651685285,
+          "ns_positive": 0,
+          "ns_t": -45.71230619417302,
+          "ns_p": 4.395205569827089e-24
+        }
+      },
+      "2000": {
+        "imcv_buffer_m": 500,
+        "tmcv_coastal_band_m": 2000,
+        "months_omnidirectional": {
+          "mean_imcv": 2.245081731445228,
+          "mean_tmcv": 1.7900989332956605,
+          "mean_difference": 0.4549827981495673,
+          "total_difference": 5.459793577794808,
+          "positive_scenarios": 12,
+          "n": 12,
+          "t": 34.006965311115934,
+          "p": 1.7018683487414717e-12,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 2.4178002668129395,
+              "tmcv": 1.8668181640584396,
+              "difference": 0.5509821027544999
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 2.2689152497620966,
+              "tmcv": 1.8063611693033295,
+              "difference": 0.4625540804587671
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 2.1963554003772368,
+              "tmcv": 1.7665210569924312,
+              "difference": 0.42983434338480553
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 2.182209714647715,
+              "tmcv": 1.7637245122500391,
+              "difference": 0.41848520239767595
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 2.1795583775393452,
+              "tmcv": 1.7610390842144699,
+              "difference": 0.41851929332487536
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 2.1895925346814336,
+              "tmcv": 1.7629023041836849,
+              "difference": 0.4266902304977487
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 2.1994320874881415,
+              "tmcv": 1.7682649716385943,
+              "difference": 0.43116711584954714
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 2.189341724801444,
+              "tmcv": 1.7650323000223063,
+              "difference": 0.4243094247791377
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 2.187027481412275,
+              "tmcv": 1.762327874021871,
+              "difference": 0.4246996073904039
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 2.2636736258951076,
+              "tmcv": 1.796624585895376,
+              "difference": 0.4670490399997316
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 2.270800503551171,
+              "tmcv": 1.807582955920442,
+              "difference": 0.463217547630729
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 2.3962738103738275,
+              "tmcv": 1.853988221046941,
+              "difference": 0.5422855893268865
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 2.360996442316288,
+            "mean_tmcv": 1.8423891848029033,
+            "mean_difference": 0.5186072575133845
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 2.186041164188099,
+            "mean_tmcv": 1.7637615511523135,
+            "mean_difference": 0.4222796130357856
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 2.192788782323673,
+            "mean_tmcv": 1.765399858614862,
+            "mean_difference": 0.42738892370881115
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 2.2405005369528515,
+            "mean_tmcv": 1.7888451386125628,
+            "mean_difference": 0.45165539834028817
+          }
+        },
+        "directional_48": {
+          "mean_difference": 0.45495756317092756,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": 1.7984748408914604,
+          "p": 0.07852563957831767,
+          "ew_mean_difference": 2.18452514112547,
+          "ew_positive": 24,
+          "ew_t": 128.44444150538098,
+          "ew_p": 2.3393507067122747e-34,
+          "ns_mean_difference": -1.2746100147836148,
+          "ns_positive": 0,
+          "ns_t": -37.991226550311396,
+          "ns_p": 2.9356735222755494e-22
+        }
+      }
+    },
+    "1000": {
+      "500": {
+        "imcv_buffer_m": 1000,
+        "tmcv_coastal_band_m": 500,
+        "months_omnidirectional": {
+          "mean_imcv": 2.040058590567761,
+          "mean_tmcv": 2.4916594543647137,
+          "mean_difference": -0.4516008637969527,
+          "total_difference": -5.4192103655634325,
+          "positive_scenarios": 0,
+          "n": 12,
+          "t": -83.01419574487443,
+          "p": 9.657260640490844e-17,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 2.196546876189823,
+              "tmcv": 2.609767688962339,
+              "difference": -0.4132208127725159
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 2.061523124831059,
+              "tmcv": 2.515475618936687,
+              "difference": -0.4539524941056281
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 1.9959138273862498,
+              "tmcv": 2.4560908013145712,
+              "difference": -0.46017697392832146
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 1.9833142623098652,
+              "tmcv": 2.451712084986381,
+              "difference": -0.468397822676516
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 1.98077306713552,
+              "tmcv": 2.4472700071935516,
+              "difference": -0.46649694005803166
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 1.9897729821504415,
+              "tmcv": 2.4500478711062215,
+              "difference": -0.46027488895577995
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 1.9987698141244283,
+              "tmcv": 2.4594829155669924,
+              "difference": -0.46071310144256405
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 1.9896498490527872,
+              "tmcv": 2.4539803221617236,
+              "difference": -0.4643304731089364
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 1.9874740308339827,
+              "tmcv": 2.4493123265146375,
+              "difference": -0.4618382956806548
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 2.056824008154716,
+              "tmcv": 2.5005513145105858,
+              "difference": -0.44372730635586954
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 2.0632223478030545,
+              "tmcv": 2.514623285754581,
+              "difference": -0.4514009379515267
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 2.1769188968412045,
+              "tmcv": 2.5915992153682925,
+              "difference": -0.414680318527088
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 2.144996299287362,
+            "mean_tmcv": 2.5722808410891065,
+            "mean_difference": -0.42728454180174397
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 1.9866670522772116,
+            "mean_tmcv": 2.451690964498168,
+            "mean_difference": -0.46502391222095635
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 1.9927308817758858,
+            "mean_tmcv": 2.454503702944979,
+            "mean_difference": -0.46177282116909346
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 2.0358401289305843,
+            "mean_tmcv": 2.488162308926601,
+            "mean_difference": -0.45232217999601704
+          }
+        },
+        "directional_48": {
+          "mean_difference": -0.4517492413478949,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": -1.9317872142698647,
+          "p": 0.05942722066410954,
+          "ew_mean_difference": 1.1471428821733254,
+          "ew_positive": 24,
+          "ew_t": 105.54180915172529,
+          "ew_p": 2.1260481897599057e-32,
+          "ns_mean_difference": -2.050641364869115,
+          "ns_positive": 0,
+          "ns_t": -62.37849828658819,
+          "ns_p": 3.648938386523805e-27
+        }
+      },
+      "1000": {
+        "imcv_buffer_m": 1000,
+        "tmcv_coastal_band_m": 1000,
+        "months_omnidirectional": {
+          "mean_imcv": 2.040058590567761,
+          "mean_tmcv": 2.089613416528318,
+          "mean_difference": -0.04955482596055727,
+          "total_difference": -0.5946579115266872,
+          "positive_scenarios": 2,
+          "n": 12,
+          "t": -5.973102827945683,
+          "p": 9.278130338264304e-05,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 2.196546876189823,
+              "tmcv": 2.1868968011596897,
+              "difference": 0.009650075030133376
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 2.061523124831059,
+              "tmcv": 2.109282015354356,
+              "difference": -0.04775889052329685
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 1.9959138273862498,
+              "tmcv": 2.0602181213430097,
+              "difference": -0.06430429395675996
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 1.9833142623098652,
+              "tmcv": 2.0566483387123826,
+              "difference": -0.07333407640251743
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 1.98077306713552,
+              "tmcv": 2.0530909353118156,
+              "difference": -0.07231786817629571
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 1.9897729821504415,
+              "tmcv": 2.0554054076358925,
+              "difference": -0.06563242548545101
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 1.9987698141244283,
+              "tmcv": 2.062775964702492,
+              "difference": -0.06400615057806358
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 1.9896498490527872,
+              "tmcv": 2.0584512362271186,
+              "difference": -0.06880138717433137
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 1.9874740308339827,
+              "tmcv": 2.0547413485967247,
+              "difference": -0.06726731776274208
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 2.056824008154716,
+              "tmcv": 2.0970741979830887,
+              "difference": -0.040250189828372473
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 2.0632223478030545,
+              "tmcv": 2.1093096732804173,
+              "difference": -0.04608732547736283
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 2.1769188968412045,
+              "tmcv": 2.171466958032832,
+              "difference": 0.005451938808372692
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 2.144996299287362,
+            "mean_tmcv": 2.155881924848959,
+            "mean_difference": -0.010885625561596926
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 1.9866670522772116,
+            "mean_tmcv": 2.056652465122403,
+            "mean_difference": -0.06998541284519104
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 1.9927308817758858,
+            "mean_tmcv": 2.058877536188501,
+            "mean_difference": -0.06614665441261532
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 2.0358401289305843,
+            "mean_tmcv": 2.0870417399534102,
+            "mean_difference": -0.0512016110228258
+          }
+        },
+        "directional_48": {
+          "mean_difference": -0.04961567618839746,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": -0.21464949061212274,
+          "p": 0.8309692385305765,
+          "ew_mean_difference": 1.530902303002659,
+          "ew_positive": 24,
+          "ew_t": 122.03120810919836,
+          "ew_p": 7.5857172750762844e-34,
+          "ns_mean_difference": -1.6301336553794539,
+          "ns_positive": 0,
+          "ns_t": -51.95263577905444,
+          "ns_p": 2.3799525302236437e-25
+        }
+      },
+      "2000": {
+        "imcv_buffer_m": 1000,
+        "tmcv_coastal_band_m": 2000,
+        "months_omnidirectional": {
+          "mean_imcv": 2.040058590567761,
+          "mean_tmcv": 1.7900989332956605,
+          "mean_difference": 0.2499596572721006,
+          "total_difference": 2.9995158872652072,
+          "positive_scenarios": 12,
+          "n": 12,
+          "t": 22.507286885919925,
+          "p": 1.500105153909669e-10,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 2.196546876189823,
+              "tmcv": 1.8668181640584396,
+              "difference": 0.32972871213138344
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 2.061523124831059,
+              "tmcv": 1.8063611693033295,
+              "difference": 0.2551619555277296
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 1.9959138273862498,
+              "tmcv": 1.7665210569924312,
+              "difference": 0.22939277039381856
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 1.9833142623098652,
+              "tmcv": 1.7637245122500391,
+              "difference": 0.21958975005982606
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 1.98077306713552,
+              "tmcv": 1.7610390842144699,
+              "difference": 0.21973398292105006
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 1.9897729821504415,
+              "tmcv": 1.7629023041836849,
+              "difference": 0.22687067796675664
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 1.9987698141244283,
+              "tmcv": 1.7682649716385943,
+              "difference": 0.23050484248583403
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 1.9896498490527872,
+              "tmcv": 1.7650323000223063,
+              "difference": 0.22461754903048092
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 1.9874740308339827,
+              "tmcv": 1.762327874021871,
+              "difference": 0.2251461568121116
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 2.056824008154716,
+              "tmcv": 1.796624585895376,
+              "difference": 0.26019942225934023
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 2.0632223478030545,
+              "tmcv": 1.807582955920442,
+              "difference": 0.25563939188261253
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 2.1769188968412045,
+              "tmcv": 1.853988221046941,
+              "difference": 0.3229306757942636
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 2.144996299287362,
+            "mean_tmcv": 1.8423891848029033,
+            "mean_difference": 0.3026071144844589
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 1.9866670522772116,
+            "mean_tmcv": 1.7637615511523135,
+            "mean_difference": 0.22290550112489824
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 1.9927308817758858,
+            "mean_tmcv": 1.765399858614862,
+            "mean_difference": 0.22733102316102385
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 2.0358401289305843,
+            "mean_tmcv": 1.7888451386125628,
+            "mean_difference": 0.24699499031802144
+          }
+        },
+        "directional_48": {
+          "mean_difference": 0.24993442229346105,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": 1.0782302148797034,
+          "p": 0.2864338845108019,
+          "ew_mean_difference": 1.8349199495814628,
+          "ew_positive": 24,
+          "ew_t": 124.98745304462513,
+          "ew_p": 4.3776962212726194e-34,
+          "ns_mean_difference": -1.3350511049945404,
+          "ns_positive": 0,
+          "ns_t": -43.71900878433205,
+          "ns_p": 1.2118758303703104e-23
+        }
+      }
+    },
+    "2000": {
+      "500": {
+        "imcv_buffer_m": 2000,
+        "tmcv_coastal_band_m": 500,
+        "months_omnidirectional": {
+          "mean_imcv": 1.6539371548203123,
+          "mean_tmcv": 2.4916594543647137,
+          "mean_difference": -0.8377222995444012,
+          "total_difference": -10.052667594532815,
+          "positive_scenarios": 0,
+          "n": 12,
+          "t": -586.7091691037812,
+          "p": 4.4291922888487646e-26,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 1.7793143062912704,
+              "tmcv": 2.609767688962339,
+              "difference": -0.8304533826710685
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 1.6711983520691744,
+              "tmcv": 2.515475618936687,
+              "difference": -0.8442772668675127
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 1.6184599432635616,
+              "tmcv": 2.4560908013145712,
+              "difference": -0.8376308580510097
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 1.6084812499534447,
+              "tmcv": 2.451712084986381,
+              "difference": -0.8432308350329365
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 1.606492422645139,
+              "tmcv": 2.4472700071935516,
+              "difference": -0.8407775845484127
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 1.613678136322897,
+              "tmcv": 2.4500478711062215,
+              "difference": -0.8363697347833245
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 1.6203470729032325,
+              "tmcv": 2.4594829155669924,
+              "difference": -0.8391358426637598
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 1.6136042736863938,
+              "tmcv": 2.4539803221617236,
+              "difference": -0.8403760484753298
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 1.6118744079178322,
+              "tmcv": 2.4493123265146375,
+              "difference": -0.8374379185968053
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 1.667312346253408,
+              "tmcv": 2.5005513145105858,
+              "difference": -0.8332389682571777
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 1.6731852182021205,
+              "tmcv": 2.514623285754581,
+              "difference": -0.8414380675524606
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 1.763298128335275,
+              "tmcv": 2.5915992153682925,
+              "difference": -0.8283010870330174
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 1.7379369288985733,
+            "mean_tmcv": 2.5722808410891065,
+            "mean_difference": -0.8343439121905328
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 1.6111445386207148,
+            "mean_tmcv": 2.451690964498168,
+            "mean_difference": -0.840546425877453
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 1.6158764943041746,
+            "mean_tmcv": 2.454503702944979,
+            "mean_difference": -0.8386272086408048
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 1.6507906574577869,
+            "mean_tmcv": 2.488162308926601,
+            "mean_difference": -0.8373716514688145
+          }
+        },
+        "directional_48": {
+          "mean_difference": -0.8378706770953436,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": -4.39488706410836,
+          "p": 6.286372247500948e-05,
+          "ew_mean_difference": 0.4653085554384795,
+          "ew_positive": 24,
+          "ew_t": 58.489912487384075,
+          "ew_p": 1.5894174633982508e-26,
+          "ns_mean_difference": -2.141049909629167,
+          "ns_positive": 0,
+          "ns_t": -75.4289426385352,
+          "ns_p": 4.715300281285558e-29
+        }
+      },
+      "1000": {
+        "imcv_buffer_m": 2000,
+        "tmcv_coastal_band_m": 1000,
+        "months_omnidirectional": {
+          "mean_imcv": 1.6539371548203123,
+          "mean_tmcv": 2.089613416528318,
+          "mean_difference": -0.4356762617080059,
+          "total_difference": -5.228115140496071,
+          "positive_scenarios": 0,
+          "n": 12,
+          "t": -108.78467067104098,
+          "p": 4.951689189462754e-18,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 1.7793143062912704,
+              "tmcv": 2.1868968011596897,
+              "difference": -0.40758249486841924
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 1.6711983520691744,
+              "tmcv": 2.109282015354356,
+              "difference": -0.43808366328518145
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 1.6184599432635616,
+              "tmcv": 2.0602181213430097,
+              "difference": -0.44175817807944817
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 1.6084812499534447,
+              "tmcv": 2.0566483387123826,
+              "difference": -0.44816708875893796
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 1.606492422645139,
+              "tmcv": 2.0530909353118156,
+              "difference": -0.4465985126666767
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 1.613678136322897,
+              "tmcv": 2.0554054076358925,
+              "difference": -0.4417272713129956
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 1.6203470729032325,
+              "tmcv": 2.062775964702492,
+              "difference": -0.44242889179925937
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 1.6136042736863938,
+              "tmcv": 2.0584512362271186,
+              "difference": -0.44484696254072476
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 1.6118744079178322,
+              "tmcv": 2.0547413485967247,
+              "difference": -0.44286694067889254
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 1.667312346253408,
+              "tmcv": 2.0970741979830887,
+              "difference": -0.4297618517296806
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 1.6731852182021205,
+              "tmcv": 2.1093096732804173,
+              "difference": -0.4361244550782968
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 1.763298128335275,
+              "tmcv": 2.171466958032832,
+              "difference": -0.40816882969755675
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 1.7379369288985733,
+            "mean_tmcv": 2.155881924848959,
+            "mean_difference": -0.4179449959503858
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 1.6111445386207148,
+            "mean_tmcv": 2.056652465122403,
+            "mean_difference": -0.44550792650168763
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 1.6158764943041746,
+            "mean_tmcv": 2.058877536188501,
+            "mean_difference": -0.4430010418843266
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 1.6507906574577869,
+            "mean_tmcv": 2.0870417399534102,
+            "mean_difference": -0.43625108249562333
+          }
+        },
+        "directional_48": {
+          "mean_difference": -0.43573711193584636,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": -2.318697754139407,
+          "p": 0.024810147122895133,
+          "ew_mean_difference": 0.849067976267813,
+          "ew_positive": 24,
+          "ew_t": 98.97997983712382,
+          "ew_p": 9.276730427044074e-32,
+          "ns_mean_difference": -1.7205422001395057,
+          "ns_positive": 0,
+          "ns_t": -64.27314285318015,
+          "ns_p": 1.8404630429432156e-27
+        }
+      },
+      "2000": {
+        "imcv_buffer_m": 2000,
+        "tmcv_coastal_band_m": 2000,
+        "months_omnidirectional": {
+          "mean_imcv": 1.6539371548203123,
+          "mean_tmcv": 1.7900989332956605,
+          "mean_difference": -0.13616177847534797,
+          "total_difference": -1.6339413417041755,
+          "positive_scenarios": 0,
+          "n": 12,
+          "t": -20.069122407337957,
+          "p": 5.150110714937108e-10,
+          "scenarios": [
+            {
+              "month": 1,
+              "month_name": "Jan",
+              "imcv": 1.7793143062912704,
+              "tmcv": 1.8668181640584396,
+              "difference": -0.08750385776716918
+            },
+            {
+              "month": 2,
+              "month_name": "Feb",
+              "imcv": 1.6711983520691744,
+              "tmcv": 1.8063611693033295,
+              "difference": -0.13516281723415502
+            },
+            {
+              "month": 3,
+              "month_name": "Mar",
+              "imcv": 1.6184599432635616,
+              "tmcv": 1.7665210569924312,
+              "difference": -0.14806111372886965
+            },
+            {
+              "month": 4,
+              "month_name": "Apr",
+              "imcv": 1.6084812499534447,
+              "tmcv": 1.7637245122500391,
+              "difference": -0.15524326229659446
+            },
+            {
+              "month": 5,
+              "month_name": "May",
+              "imcv": 1.606492422645139,
+              "tmcv": 1.7610390842144699,
+              "difference": -0.15454666156933095
+            },
+            {
+              "month": 6,
+              "month_name": "Jun",
+              "imcv": 1.613678136322897,
+              "tmcv": 1.7629023041836849,
+              "difference": -0.14922416786078796
+            },
+            {
+              "month": 7,
+              "month_name": "Jul",
+              "imcv": 1.6203470729032325,
+              "tmcv": 1.7682649716385943,
+              "difference": -0.14791789873536176
+            },
+            {
+              "month": 8,
+              "month_name": "Aug",
+              "imcv": 1.6136042736863938,
+              "tmcv": 1.7650323000223063,
+              "difference": -0.15142802633591246
+            },
+            {
+              "month": 9,
+              "month_name": "Sep",
+              "imcv": 1.6118744079178322,
+              "tmcv": 1.762327874021871,
+              "difference": -0.15045346610403887
+            },
+            {
+              "month": 10,
+              "month_name": "Oct",
+              "imcv": 1.667312346253408,
+              "tmcv": 1.796624585895376,
+              "difference": -0.12931223964196792
+            },
+            {
+              "month": 11,
+              "month_name": "Nov",
+              "imcv": 1.6731852182021205,
+              "tmcv": 1.807582955920442,
+              "difference": -0.13439773771832142
+            },
+            {
+              "month": 12,
+              "month_name": "Dec",
+              "imcv": 1.763298128335275,
+              "tmcv": 1.853988221046941,
+              "difference": -0.09069009271166584
+            }
+          ]
+        },
+        "seasonal_omnidirectional": {
+          "Winter (DJF)": {
+            "months": [
+              12,
+              1,
+              2
+            ],
+            "mean_imcv": 1.7379369288985733,
+            "mean_tmcv": 1.8423891848029033,
+            "mean_difference": -0.10445225590433001
+          },
+          "Spring (MAM)": {
+            "months": [
+              3,
+              4,
+              5
+            ],
+            "mean_imcv": 1.6111445386207148,
+            "mean_tmcv": 1.7637615511523135,
+            "mean_difference": -0.15261701253159835
+          },
+          "Summer (JJA)": {
+            "months": [
+              6,
+              7,
+              8
+            ],
+            "mean_imcv": 1.6158764943041746,
+            "mean_tmcv": 1.765399858614862,
+            "mean_difference": -0.14952336431068738
+          },
+          "Autumn (SON)": {
+            "months": [
+              9,
+              10,
+              11
+            ],
+            "mean_imcv": 1.6507906574577869,
+            "mean_tmcv": 1.7888451386125628,
+            "mean_difference": -0.13805448115477606
+          }
+        },
+        "directional_48": {
+          "mean_difference": -0.13618701345398757,
+          "positive_scenarios": 24,
+          "n": 48,
+          "t": -0.7222480765511959,
+          "p": 0.4737204010496533,
+          "ew_mean_difference": 1.1530856228466166,
+          "ew_positive": 24,
+          "ew_t": 113.61470518481843,
+          "ew_p": 3.914687866859291e-33,
+          "ns_mean_difference": -1.4254596497545915,
+          "ns_positive": 0,
+          "ns_t": -55.2011263475133,
+          "ns_p": 5.96170261817995e-26
+        }
+      }
+    }
+  }
+}
