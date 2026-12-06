@@ -1,4 +1,11 @@
-const BOUNDS = [[54.85, 14.50], [55.38, 15.30]];
+// Bornholm 5th-Century Coastal Mobility — MapLibre GL JS Companion App
+const FLOW_COORDS = [
+  [14.50, 55.38], // top-left
+  [15.30, 55.38], // top-right
+  [15.30, 54.85], // bottom-right
+  [14.50, 54.85], // bottom-left
+];
+const FIT_BOUNDS = [[14.60, 54.93], [15.22, 55.33]];
 const SHIPS = new Set(["Slusegård", "Lillevang", "Melsted"]);
 const SLUSE = { site: "Slusegård", lat: 54.9999442, lon: 14.99841934 };
 const RADII = [500, 1000, 2000];
@@ -9,7 +16,6 @@ const SEASONS = [
   ["Autumn (SON)", "Aut"],
 ];
 
-const beltEl = document.getElementById("toggle-belt");
 const opacityEl = document.getElementById("opacity-slider");
 const rowsEl = document.getElementById("rows");
 const radiusButtons = [...document.querySelectorAll("#radius button")];
@@ -18,7 +24,6 @@ const filterButtons = [...document.querySelectorAll("#site-filter button")];
 
 const kpiAbove = document.getElementById("kpi-above");
 const kpiShips = document.getElementById("kpi-ships");
-const kpiTmcv = document.getElementById("kpi-tmcv");
 const radiusTag = document.getElementById("radius-tag");
 
 const spotName = document.getElementById("spot-name");
@@ -27,37 +32,116 @@ const spotRadii = document.getElementById("spot-radii");
 const spotSeasonScale = document.getElementById("spot-season-scale");
 const seasonBars = document.getElementById("season-bars");
 
-// Map + Basemaps
-const map = L.map("map", { zoomControl: true }).fitBounds([[54.93, 14.60], [55.33, 15.22]]);
-
-const BASEMAPS = {
-  sat: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    attribution: "© Esri World Imagery",
-    maxZoom: 18,
-  }),
-  topo: L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-    attribution: "© OpenStreetMap · © OpenTopoMap",
-    maxZoom: 17,
-  }),
-  osm: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "© OpenStreetMap",
-    maxZoom: 18,
-  }),
-};
-
-let activeBasemap = BASEMAPS.sat.addTo(map);
-const flowLayer = L.imageOverlay("assets/annual_flow.png", BOUNDS, {
-  opacity: Number(opacityEl.value) / 100,
-}).addTo(map);
-
-const beltGroup = L.layerGroup().addTo(map);
-const ringGroup = L.layerGroup().addTo(map);
-const markers = L.layerGroup().addTo(map);
-
 let radiusM = 500;
 let focusSite = "Slusegård";
 let filterMode = "all";
 let sites = [];
+let mapReady = false;
+let dataReady = false;
+let shipMarkers = [];
+
+const emptyFC = { type: "FeatureCollection", features: [] };
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: {
+    version: 8,
+    sources: {
+      sat: {
+        type: "raster",
+        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+        tileSize: 256,
+        attribution: "© Esri World Imagery",
+      },
+      topo: {
+        type: "raster",
+        tiles: ["https://a.tile.opentopomap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: "© OpenStreetMap · © OpenTopoMap",
+      },
+      osm: {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: "© OpenStreetMap",
+      },
+      flow: {
+        type: "image",
+        url: "assets/annual_flow.png",
+        coordinates: FLOW_COORDS,
+      },
+      ring: { type: "geojson", data: emptyFC },
+      sites: { type: "geojson", data: emptyFC },
+    },
+    layers: [
+      { id: "bm-sat", type: "raster", source: "sat", layout: { visibility: "visible" } },
+      { id: "bm-topo", type: "raster", source: "topo", layout: { visibility: "none" } },
+      { id: "bm-osm", type: "raster", source: "osm", layout: { visibility: "none" } },
+      {
+        id: "flow-layer",
+        type: "raster",
+        source: "flow",
+        paint: {
+          "raster-opacity": Number(opacityEl.value) / 100,
+          "raster-fade-duration": 0,
+        },
+      },
+      {
+        id: "ring-fill",
+        type: "fill",
+        source: "ring",
+        paint: { "fill-color": "#f0b33c", "fill-opacity": 0.16 },
+      },
+      {
+        id: "ring-line",
+        type: "line",
+        source: "ring",
+        paint: {
+          "line-color": "#f0b33c",
+          "line-width": 2.2,
+          "line-dasharray": [3, 2],
+        },
+      },
+      {
+        id: "sites-ship-halo",
+        type: "circle",
+        source: "sites",
+        filter: ["==", ["get", "ship"], true],
+        paint: {
+          "circle-radius": ["case", ["==", ["get", "active"], true], 14, 11.5],
+          "circle-color": "rgba(0,0,0,0)",
+          "circle-stroke-color": "#f0b33c",
+          "circle-stroke-width": 2.6,
+        },
+      },
+      {
+        id: "sites-circles",
+        type: "circle",
+        source: "sites",
+        paint: {
+          "circle-radius": ["case", ["==", ["get", "active"], true], 9.5, 7],
+          "circle-color": ["case", ["==", ["get", "up"], true], "#34d399", "#f87171"],
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": ["case", ["==", ["get", "active"], true], 2.8, 2.1],
+        },
+      },
+    ],
+  },
+  bounds: FIT_BOUNDS,
+  fitBoundsOptions: { padding: 28 },
+  dragRotate: false,
+  pitchWithRotate: false,
+  attributionControl: false,
+});
+
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+
+const hoverPopup = new maplibregl.Popup({
+  closeButton: false,
+  closeOnClick: false,
+  offset: 12,
+});
 
 function radiusLabel(m = radiusM) {
   return m < 1000 ? `${m} m` : `${m / 1000} km`;
@@ -74,6 +158,20 @@ function siteCell(entry, r = radiusM) {
 
 function siteStats(entry, r = radiusM) {
   return siteCell(entry, r).months_omnidirectional;
+}
+
+function circleGeoJSON(lon, lat, radiusMeters, steps = 64) {
+  const coords = [];
+  const dLat = radiusMeters / 111320;
+  const dLon = radiusMeters / (111320 * Math.cos((lat * Math.PI) / 180));
+  for (let i = 0; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    coords.push([lon + dLon * Math.cos(a), lat + dLat * Math.sin(a)]);
+  }
+  return {
+    type: "FeatureCollection",
+    features: [{ type: "Feature", geometry: { type: "Polygon", coordinates: [coords] }, properties: {} }],
+  };
 }
 
 function renderSpotlight(entry) {
@@ -104,10 +202,7 @@ function renderSpotlight(entry) {
 
   spotSeasonScale.textContent = `${radiusLabel()} vs ≤1 km`;
   const seas = siteCell(entry).seasonal_omnidirectional || {};
-  const maxAbs = Math.max(
-    0.5,
-    ...SEASONS.map(([k]) => Math.abs(seas[k]?.mean_difference || 0))
-  );
+  const maxAbs = Math.max(0.5, ...SEASONS.map(([k]) => Math.abs(seas[k]?.mean_difference || 0)));
 
   seasonBars.innerHTML = SEASONS.map(([key, short]) => {
     const d = seas[key]?.mean_difference ?? 0;
@@ -122,12 +217,28 @@ function renderSpotlight(entry) {
   }).join("");
 }
 
+function syncShipPills() {
+  shipMarkers.forEach((m) => m.remove());
+  shipMarkers = [];
+  if (!mapReady) return;
+  sites.filter((s) => SHIPS.has(s.site)).forEach((entry) => {
+    const el = document.createElement("div");
+    el.className = "ship-pill";
+    el.textContent = `${entry.site} ★`;
+    const offset =
+      entry.site === "Slusegård" ? [0, 22] :
+      entry.site === "Lillevang" ? [48, -12] : [46, 12];
+    const mk = new maplibregl.Marker({ element: el, offset })
+      .setLngLat([entry.lon, entry.lat])
+      .addTo(map);
+    shipMarkers.push(mk);
+  });
+}
+
 function draw() {
-  markers.clearLayers();
-  ringGroup.clearLayers();
+  if (!dataReady) return;
   rowsEl.innerHTML = "";
 
-  // Sort all cemeteries by Δ descending
   const ranked = [...sites].sort(
     (a, b) => siteStats(b).mean_difference - siteStats(a).mean_difference
   );
@@ -138,74 +249,36 @@ function draw() {
 
   kpiAbove.textContent = `${aboveAll.length} / ${ranked.length}`;
   kpiShips.textContent = `${shipsAbove} / ${SHIPS.size}`;
-  kpiTmcv.textContent = tmcv.toFixed(2);
   radiusTag.textContent = radiusM === 500 ? "500 m primary" : `${radiusLabel()} check`;
 
-  const maxAbsDelta = Math.max(
-    1.0,
-    ...ranked.map((s) => Math.abs(siteStats(s).mean_difference))
-  );
+  const maxAbsDelta = Math.max(1.0, ...ranked.map((s) => Math.abs(siteStats(s).mean_difference)));
 
-  // Draw map markers for all sites
-  ranked.forEach((entry) => {
-    const m = siteStats(entry);
-    const up = m.mean_difference >= 0;
-    const isShip = SHIPS.has(entry.site);
-    const active = focusSite === entry.site;
-
-    if (active) {
-      L.circle([entry.lat, entry.lon], {
-        radius: radiusM,
-        color: "#f0b33c",
-        weight: 2.2,
-        dashArray: "5 4",
-        fillColor: "#f0b33c",
-        fillOpacity: 0.14,
-      }).addTo(ringGroup);
-    }
-
-    if (isShip) {
-      L.circleMarker([entry.lat, entry.lon], {
-        radius: active ? 14 : 11,
-        color: "#f0b33c",
-        weight: 2.5,
-        fillOpacity: 0,
-        interactive: false,
-      }).addTo(markers);
-    }
-
-    const marker = L.circleMarker([entry.lat, entry.lon], {
-      radius: active ? 9.5 : 7,
-      color: "#ffffff",
-      weight: active ? 3 : 2.2,
-      fillColor: up ? "#34d399" : "#f87171",
-      fillOpacity: 1,
-    }).addTo(markers);
-
-    const tipText = `${entry.site}${isShip ? " ★" : ""} · Δ ${fmtDelta(m.mean_difference)} (IMCV ${m.mean_imcv.toFixed(2)})`;
-    marker.bindTooltip(tipText, { className: "site-tip", direction: "top", offset: [0, -8] });
-
-    if (isShip) {
-      const dir = entry.site === "Slusegård" ? "bottom" : "right";
-      const off = entry.site === "Slusegård" ? [0, 12] : (entry.site === "Lillevang" ? [12, -10] : [12, 10]);
-      L.tooltip({
-        permanent: true,
-        direction: dir,
-        offset: off,
-        className: "ship-label",
-      })
-        .setLatLng([entry.lat, entry.lon])
-        .setContent(`${entry.site} ★`)
-        .addTo(markers);
-    }
-
-    marker.on("click", () => {
-      focusSite = entry.site;
-      draw();
+  // Update MapLibre GeoJSON sources
+  if (mapReady) {
+    const siteFeatures = ranked.map((entry) => {
+      const m = siteStats(entry);
+      return {
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [entry.lon, entry.lat] },
+        properties: {
+          site: entry.site,
+          imcv: m.mean_imcv,
+          delta: m.mean_difference,
+          up: m.mean_difference >= 0,
+          ship: SHIPS.has(entry.site),
+          active: focusSite === entry.site,
+        },
+      };
     });
-  });
+    map.getSource("sites").setData({ type: "FeatureCollection", features: siteFeatures });
 
-  // Filtered table rows
+    const activeEntry = sites.find((s) => s.site === focusSite);
+    map.getSource("ring").setData(
+      activeEntry ? circleGeoJSON(activeEntry.lon, activeEntry.lat, radiusM) : emptyFC
+    );
+  }
+
+  // Render filtered table
   const visible = ranked.filter((entry) => {
     if (filterMode === "above") return siteStats(entry).mean_difference >= 0;
     if (filterMode === "ships") return SHIPS.has(entry.site);
@@ -243,7 +316,9 @@ function draw() {
     tr.onclick = () => {
       focusSite = entry.site;
       draw();
-      map.panTo([entry.lat, entry.lon], { animate: true, duration: 0.45 });
+      if (mapReady) {
+        map.easeTo({ center: [entry.lon, entry.lat], duration: 450 });
+      }
     };
     rowsEl.appendChild(tr);
   });
@@ -265,11 +340,11 @@ radiusButtons.forEach((btn) => {
 basemapButtons.forEach((btn) => {
   btn.onclick = () => {
     const key = btn.dataset.bm;
-    if (!BASEMAPS[key] || BASEMAPS[key] === activeBasemap) return;
-    map.removeLayer(activeBasemap);
-    activeBasemap = BASEMAPS[key].addTo(map);
-    activeBasemap.bringToBack();
     basemapButtons.forEach((b) => b.classList.toggle("on", b === btn));
+    if (!mapReady) return;
+    ["sat", "topo", "osm"].forEach((id) => {
+      map.setLayoutProperty(`bm-${id}`, "visibility", id === key ? "visible" : "none");
+    });
   };
 });
 
@@ -281,36 +356,57 @@ filterButtons.forEach((btn) => {
   };
 });
 
-beltEl.onchange = () => {
-  if (beltEl.checked) beltGroup.addTo(map);
-  else map.removeLayer(beltGroup);
-};
-
 opacityEl.oninput = () => {
-  flowLayer.setOpacity(Number(opacityEl.value) / 100);
+  if (mapReady) {
+    map.setPaintProperty("flow-layer", "raster-opacity", Number(opacityEl.value) / 100);
+  }
 };
 
-// Load data + coastal belt overlay (modern harbors always excluded)
+map.on("load", () => {
+  mapReady = true;
+  map.fitBounds(FIT_BOUNDS, { padding: 24, duration: 0 });
+
+  map.on("mouseenter", "sites-circles", (e) => {
+    map.getCanvas().style.cursor = "pointer";
+    const f = e.features?.[0];
+    if (!f) return;
+    const p = f.properties;
+    hoverPopup
+      .setLngLat(f.geometry.coordinates)
+      .setHTML(`${p.site}${p.ship ? " ★" : ""} · Δ ${fmtDelta(Number(p.delta))} (IMCV ${Number(p.imcv).toFixed(2)})`)
+      .addTo(map);
+  });
+
+  map.on("mouseleave", "sites-circles", () => {
+    map.getCanvas().style.cursor = "";
+    hoverPopup.remove();
+  });
+
+  map.on("click", "sites-circles", (e) => {
+    const f = e.features?.[0];
+    if (!f) return;
+    focusSite = f.properties.site;
+    draw();
+  });
+
+  if (dataReady) {
+    syncShipPills();
+    draw();
+  }
+});
+
+window.addEventListener("resize", () => map.resize());
+
 Promise.all([
   fetch("data/slusegaard_adriatic_multiradius_landing_speed_16.json").then((r) => r.json()),
   fetch("data/coastal_sites_landing_speed_16.json").then((r) => r.json()),
-  fetch("data/tmcv_coastal_belts.geojson").then((r) => r.json()).catch(() => null),
-]).then(([sluse, pack, beltsGeo]) => {
+]).then(([sluse, pack]) => {
   sites = [{ ...SLUSE, variants: sluse.variants }, ...pack.sites];
-
-  if (beltsGeo) {
-    const belt1k = beltsGeo.features.filter(
-      (f) => f.properties?.band_m === 1000 && f.properties?.kind === "edge"
-    );
-    L.geoJSON({ type: "FeatureCollection", features: belt1k }, {
-      style: { color: "#ffffff", weight: 1.8, opacity: 0.78, dashArray: "6 5" },
-      interactive: false,
-    }).addTo(beltGroup);
-  }
-
+  dataReady = true;
+  if (mapReady) syncShipPills();
   draw();
 }).catch((err) => {
   document.getElementById("table-sub").textContent =
-    "Could not load nearshore data. Serve the webapp folder over HTTP.";
+    "Could not load nearshore data. Serve this folder over HTTP.";
   console.error(err);
 });

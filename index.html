@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Bornholm 5th-Century Coastal Mobility · Omnidirectional Circuit Theory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,46 +32,38 @@
         <span class="kpi-label">Ship sites ★</span>
         <span class="kpi-val gold" id="kpi-ships">—</span>
       </div>
-      <div class="kpi">
-        <span class="kpi-label">≤1 km TMCV</span>
-        <span class="kpi-val cyan" id="kpi-tmcv">—</span>
-      </div>
     </div>
   </header>
 
   <main class="layout">
     <section class="map-stage" aria-label="Interactive current density map">
-      <div id="map"></div>
-
-      <div class="map-toolbar glass">
+      <div class="map-toolbar">
         <div class="pill-group" id="basemap-group" role="group" aria-label="Basemap">
           <button type="button" data-bm="sat" class="on">Satellite</button>
           <button type="button" data-bm="topo">Topo</button>
           <button type="button" data-bm="osm">Street</button>
         </div>
-        <span class="toolbar-sep"></span>
-        <label class="chip-toggle">
-          <input type="checkbox" id="toggle-belt" checked>
-          <span>≤1 km belt</span>
-        </label>
         <label class="opacity-wrap" title="Flow layer opacity">
           <span>Flow</span>
           <input type="range" id="opacity-slider" min="20" max="100" value="82" step="2">
         </label>
       </div>
 
-      <div class="map-legend glass">
-        <div class="legend-title">Annual Mean Current · Nearshore Model</div>
-        <div class="colorbar"></div>
-        <div class="colorbar-labels">
-          <span>Low traffic</span>
-          <span>High traffic</span>
+      <div id="map"></div>
+
+      <div class="map-legend">
+        <div class="legend-bar-wrap">
+          <div class="legend-title">Annual Mean Current · Nearshore Model</div>
+          <div class="colorbar"></div>
+          <div class="colorbar-labels">
+            <span>Low traffic</span>
+            <span>High traffic</span>
+          </div>
         </div>
         <div class="legend-items">
-          <span><i class="dot up"></i> Δ ≥ 0 (above baseline)</span>
-          <span><i class="dot down"></i> Δ &lt; 0 (below baseline)</span>
-          <span><i class="dot ship"></i> ★ Ship representation</span>
-          <span><i class="swatch belt"></i> ≤1 km coastal baseline</span>
+          <span><i class="dot up"></i> Δ ≥ 0 (above)</span>
+          <span><i class="dot down"></i> Δ &lt; 0 (below)</span>
+          <span><i class="dot ship"></i> ★ Ship site</span>
         </div>
       </div>
     </section>
@@ -123,7 +115,7 @@
         <div class="table-head">
           <div>
             <h2>Coastal cemeteries</h2>
-            <p class="table-sub" id="table-sub">Ranked by Δ · click a row or map marker to inspect</p>
+            <p class="table-sub" id="table-sub">Ranked by Δ · tap a row or marker to inspect</p>
           </div>
           <div class="filter-pills" id="site-filter" role="group" aria-label="Filter cemeteries">
             <button type="button" data-f="all" class="on">All</button>
@@ -149,7 +141,7 @@
     </aside>
   </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
