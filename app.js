@@ -38,6 +38,7 @@ let filterMode = "all";
 let sites = [];
 let mapReady = false;
 let dataReady = false;
+let siteMarkers = [];
 let shipMarkers = [];
 
 const emptyFC = { type: "FeatureCollection", features: [] };
@@ -71,7 +72,6 @@ const map = new maplibregl.Map({
         coordinates: FLOW_COORDS,
       },
       ring: { type: "geojson", data: emptyFC },
-      sites: { type: "geojson", data: emptyFC },
     },
     layers: [
       { id: "bm-sat", type: "raster", source: "sat", layout: { visibility: "visible" } },
@@ -90,7 +90,7 @@ const map = new maplibregl.Map({
         id: "ring-fill",
         type: "fill",
         source: "ring",
-        paint: { "fill-color": "#f0b33c", "fill-opacity": 0.16 },
+        paint: { "fill-color": "#f0b33c", "fill-opacity": 0.20 },
       },
       {
         id: "ring-line",
@@ -98,31 +98,8 @@ const map = new maplibregl.Map({
         source: "ring",
         paint: {
           "line-color": "#f0b33c",
-          "line-width": 2.2,
+          "line-width": 2.4,
           "line-dasharray": [3, 2],
-        },
-      },
-      {
-        id: "sites-ship-halo",
-        type: "circle",
-        source: "sites",
-        filter: ["==", ["get", "ship"], true],
-        paint: {
-          "circle-radius": ["case", ["==", ["get", "active"], true], 14, 11.5],
-          "circle-color": "rgba(0,0,0,0)",
-          "circle-stroke-color": "#f0b33c",
-          "circle-stroke-width": 2.6,
-        },
-      },
-      {
-        id: "sites-circles",
-        type: "circle",
-        source: "sites",
-        paint: {
-          "circle-radius": ["case", ["==", ["get", "active"], true], 9.5, 7],
-          "circle-color": ["case", ["==", ["get", "up"], true], "#34d399", "#f87171"],
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-width": ["case", ["==", ["get", "active"], true], 2.8, 2.1],
         },
       },
     ],
@@ -253,29 +230,50 @@ function draw() {
 
   const maxAbsDelta = Math.max(1.0, ...ranked.map((s) => Math.abs(siteStats(s).mean_difference)));
 
-  // Update MapLibre GeoJSON sources
+  // Update MapLibre markers + active catchment ring
   if (mapReady) {
-    const siteFeatures = ranked.map((entry) => {
+    siteMarkers.forEach((mk) => mk.remove());
+    siteMarkers = [];
+    // Draw inactive sites first, active site last so it stays on top
+    const ordered = [...ranked].sort((a, b) => (a.site === focusSite ? 1 : b.site === focusSite ? -1 : 0));
+    ordered.forEach((entry) => {
       const m = siteStats(entry);
-      return {
-        type: "Feature",
-        geometry: { type: "Point", coordinates: [entry.lon, entry.lat] },
-        properties: {
-          site: entry.site,
-          imcv: m.mean_imcv,
-          delta: m.mean_difference,
-          up: m.mean_difference >= 0,
-          ship: SHIPS.has(entry.site),
-          active: focusSite === entry.site,
-        },
-      };
+      const up = m.mean_difference >= 0;
+      const isShip = SHIPS.has(entry.site);
+      const active = focusSite === entry.site;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `site-marker ${up ? "up" : "down"}${isShip ? " ship" : ""}${active ? " active" : ""}`;
+      btn.setAttribute("aria-label", `${entry.site}, delta ${fmtDelta(m.mean_difference)}`);
+      btn.innerHTML = '<span class="site-dot"></span>';
+
+      btn.addEventListener("mouseenter", () => {
+        hoverPopup
+          .setLngLat([entry.lon, entry.lat])
+          .setHTML(`${entry.site}${isShip ? " ★" : ""} · Δ ${fmtDelta(m.mean_difference)} (IMCV ${m.mean_imcv.toFixed(2)})`)
+          .addTo(map);
+      });
+      btn.addEventListener("mouseleave", () => hoverPopup.remove());
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        focusSite = entry.site;
+        draw();
+      });
+
+      const mk = new maplibregl.Marker({ element: btn })
+        .setLngLat([entry.lon, entry.lat])
+        .addTo(map);
+      siteMarkers.push(mk);
     });
-    map.getSource("sites").setData({ type: "FeatureCollection", features: siteFeatures });
 
     const activeEntry = sites.find((s) => s.site === focusSite);
-    map.getSource("ring").setData(
-      activeEntry ? circleGeoJSON(activeEntry.lon, activeEntry.lat, radiusM) : emptyFC
-    );
+    const ringSrc = map.getSource("ring");
+    if (ringSrc) {
+      ringSrc.setData(
+        activeEntry ? circleGeoJSON(activeEntry.lon, activeEntry.lat, radiusM) : emptyFC
+      );
+    }
   }
 
   // Render filtered table
@@ -366,30 +364,6 @@ function initMapLayers() {
   if (mapReady) return;
   mapReady = true;
   map.fitBounds(FIT_BOUNDS, { padding: 24, duration: 0 });
-
-  map.on("mouseenter", "sites-circles", (e) => {
-    map.getCanvas().style.cursor = "pointer";
-    const f = e.features?.[0];
-    if (!f) return;
-    const p = f.properties;
-    hoverPopup
-      .setLngLat(f.geometry.coordinates)
-      .setHTML(`${p.site}${p.ship ? " ★" : ""} · Δ ${fmtDelta(Number(p.delta))} (IMCV ${Number(p.imcv).toFixed(2)})`)
-      .addTo(map);
-  });
-
-  map.on("mouseleave", "sites-circles", () => {
-    map.getCanvas().style.cursor = "";
-    hoverPopup.remove();
-  });
-
-  map.on("click", "sites-circles", (e) => {
-    const f = e.features?.[0];
-    if (!f) return;
-    focusSite = f.properties.site;
-    draw();
-  });
-
   if (dataReady) {
     syncShipPills();
     draw();

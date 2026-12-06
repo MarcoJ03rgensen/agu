@@ -340,6 +340,44 @@ html, body {
   border-bottom-color: rgba(6, 21, 40, 0.94) !important;
 }
 
+.site-marker {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+.site-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.site-marker.up .site-dot { background: var(--up); }
+.site-marker.down .site-dot { background: var(--down); }
+
+.site-marker.ship .site-dot {
+  box-shadow: 0 0 0 2.5px var(--gold), 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.site-marker.active .site-dot {
+  transform: scale(1.32);
+  box-shadow: 0 0 0 3px var(--gold), 0 0 14px rgba(240, 179, 60, 0.75);
+}
+
+.site-marker:hover .site-dot {
+  transform: scale(1.22);
+}
+
 .ship-pill {
   background: rgba(6, 21, 40, 0.86);
   border: 1px solid rgba(240, 179, 60, 0.75);
